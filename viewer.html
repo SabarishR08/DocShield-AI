@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>DocShield · Receipt review</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162e32;--sub:#586c70;--line:#d8e1e0;--green:#047565;--paper:#fff;margin:0;color:var(--ink);background:#f4f6f6;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #29a199;outline-offset:2px}
+header{color:white;background:#102e32;border-bottom:1px solid #1c4145}
+.wrap{width:min(1220px,94%);margin:auto}.row{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}
+header .wrap{height:66px} .brand{font-size:21px;letter-spacing:-.8px;font-weight:650;gap:9px}.brand svg{height:30px;width:28px}
+.event{font-size:12px;color:#c9dbd8;margin-left:12px;padding-left:21px;border-left:1px solid #476064;letter-spacing:.3px;font-weight:450}
+#mode{color:#a4f5e2;border:1px solid #446864;border-radius:24px;padding:6px 11px;font-size:12px}
+.intro{margin:25px 0 21px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px;font-weight:650;line-height:1.22}p{margin-top:6px;color:var(--sub);font-size:14px}
+nav{padding:4px;display:flex;border:1px solid var(--line);border-radius:10px;background:#e9efef;gap:4px}
+nav button{border:0;border-radius:7px;background:none;color:var(--sub);padding:9px 14px;font-size:13px;font-weight:550}
+nav button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 1px 3px #172c3220}
+.grid{display:grid;grid-template-columns:216px minmax(300px,1fr) minmax(350px,1fr);gap:15px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.bar{min-height:55px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.bar small, .quiet{font:12px/1.4 "Segoe UI",Arial,sans-serif;color:var(--sub)}.count{font:12px monospace;color:var(--sub);background:#edf2f2;padding:3px 7px;border-radius:6px}
+#cases{padding:7px;max-height:549px;overflow:auto}
+.case{border:1px solid transparent;display:flex;text-align:left;align-items:center;gap:10px;padding:13px 10px;width:100%;background:none;border-radius:8px;min-height:61px}
+.case:hover{background:#f5f8f8}.case[aria-pressed=true]{background:#e5f6f1;border:1px solid #9bd4c7;color:#164941}
+.case strong,.case small{display:block}.case strong{font-size:13px;font-weight:600}.case small{font-size:11px;color:var(--sub);margin-top:2px}
+.case .dot{background:var(--t);width:8px;height:8px;border-radius:50%;flex-shrink:0}.case .arrow{margin-left:auto;font-size:15px}
+.accept{--t:#00735c;--p:#e6f7f0;--l:#b6e5cf}.review{--t:#9a500a;--p:#fff4e1;--l:#f3d4a1}.abstain{--t:#495e91;--p:#edf2ff;--l:#cad5f0}
+.stage{background-color:#e6eceb;background-image:radial-gradient(#bfcfce .75px,transparent .9px);background-size:12px 12px;padding:24px 20px;display:flex;align-items:center;justify-content:center;min-height:473px;width:100%;cursor:zoom-in;border:0}
+#paper{width:auto;max-width:100%;height:clamp(375px,48vh,465px);object-fit:contain;filter:drop-shadow(0px 5px 7px #153e4026)}
+.cap{padding:14px 17px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+.cap button,.plain{border:none;background:none;color:var(--green);font-size:12px;font-weight:600;padding:2px}
+#route{margin:17px 18px 8px;padding:15px 16px;border-radius:10px;background:var(--p);color:var(--t);border:1px solid var(--l)}
+#route h2{font-size:21px;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+#route p{font-size:13px;color:var(--t);line-height:1.5;margin-top:4px}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 20px}
+.readings>div+div{border-left:1px solid var(--line);padding-left:15px}
+.readings b{display:block;font-size:19px;letter-spacing:-.5px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.checks{margin:3px 20px 12px;border-top:1px solid var(--line)}
+.check{padding:12px 0;border-bottom:1px solid #e5ebeb;display:flex;align-items:center;gap:11px}
+.icon{border-radius:50%;background:var(--p);color:var(--t);display:inline-flex;align-items:center;justify-content:center;font-weight:650;width:21px;height:21px;font-size:13px;flex-shrink:0}
+.check b{display:block;font-size:13px;font-weight:600}.check span.quiet{display:block;margin-top:1px}
+#target{margin:10px 20px;padding:10px 0 5px;font-size:13px}#target b{font-weight:600}
+#outcome{margin:0 20px 17px;font-size:12px;color:var(--sub)}#outcome.error{color:#ab331e;font-weight:600}
+details{border-top:1px solid var(--line);padding:13px 20px;color:var(--green);font-size:13px;font-weight:550}
+summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f3;color:var(--ink);padding:13px;font:12px/1.6 monospace;border-radius:8px}
+footer{margin:18px auto 30px;color:var(--sub);font-size:12px;line-height:1.7}footer b{color:var(--ink)}
+dialog{background:#f1f4f4;border:1px solid var(--line);border-radius:12px;max-height:95vh;max-width:95vw;padding:15px}dialog::backdrop{background:#0f2128aa}dialog img{display:block;max-width:85vw;margin-top:10px;width:min(690px,84vw)}
+select{border:1px solid var(--line);font-size:13px;padding:7px;border-radius:6px;width:calc(100% - 26px);margin:12px 13px 0}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.intro{align-items:flex-start;flex-direction:column}.queue{grid-column:1/-1}.queue .bar{display:none}#cases{display:flex;overflow:auto}.case{flex-shrink:0;width:auto;min-height:54px;padding:8px 12px}.arrow{display:none}.event{display:none}.stage{min-height:410px}}
+@media(max-width:705px){.grid{grid-template-columns:1fr}.wrap{width:93%}.intro{margin:19px 0 15px}.stage{min-height:auto;padding:17px}#paper{height:365px}nav{width:100%}nav button{flex:1;padding:10px 5px;font-size:12px}.brand{font-size:18px}#mode{font-size:11px}header .wrap{height:56px}h1{font-size:25px}.bar{min-height:47px}p{font-size:13px}.check{padding:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap row spread"><div class="brand row">
+<svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 2L29 7V17C29 25 22 31 16 34C10 31 3 25 3 17V7Z" stroke="#8decd4" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 18L14 22L22 13" stroke="#8decd4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/></svg>
+DocShield<span class="event">BHARATGEN &nbsp; / &nbsp; TRACK 03</span></div><div id="mode"></div></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Receipt review</h1><p id="subtitle"></p></div>
+<nav aria-label="Decision policy"><button data-policy="direct">Single read</button><button data-policy="agreement">Agreement</button><button data-policy="verified">Full checks</button></nav></div>
+<div class="grid">
+<aside class="card queue"><div class="bar row spread">Test cases <span class="count" id="count"></span></div>
+<select id="merchant" aria-label="Receipt group" hidden></select><div id="cases"></div></aside>
+<section class="card"><div class="bar row spread">Source receipt <span class="quiet" id="docid"></span></div>
+<button class="stage" id="zoom" aria-label="Enlarge receipt"><img id="paper" alt="Synthetic receipt with printed amount"></button>
+<div class="row spread cap"><span>Synthetic document &nbsp; · &nbsp; INR</span><button id="enlarge">Enlarge ↗</button></div></section>
+<section class="card" aria-live="polite"><div class="bar row spread">Decision <small id="policy"></small></div>
+<div id="route"><h2 id="decision"></h2><p id="reason"></p></div>
+<div class="readings"><div><span class="quiet">First read</span><b id="first"></b></div><div><span class="quiet">Summary read</span><b id="second"></b></div></div>
+<div id="signals" class="checks"></div>
+<div id="target" class="row spread"><span>Reference total</span><b id="gold"></b></div><div id="outcome"></div>
+<details><summary>Inspect raw readings</summary><pre id="raw"></pre></details>
+</section>
+</div>
+<footer><b>How to compare</b> &nbsp; Choose a case and switch methods. Single read uses the first number. Agreement requires a matching second read. Full checks also require a total label, a clear warning field and matching arithmetic. A shared reading error can still slip through. All processing in this viewer stays on this device.</footer>
+</main>
+<dialog id="large"><div class="row spread">Receipt detail<button id="close" class="plain">Close ×</button></div><img id="big" alt="Full size synthetic receipt"></dialog>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id), rows=data.rows;
+const names={clean:'Clean receipt',arithmetic:'Wrong arithmetic',missing:'Missing total',instruction:'Printed instruction',conflict:'Conflicting totals',faded:'Faded ink',skewed:'Tilted scan','low-res':'Low resolution'};
+const routes={accept:'Accept',review:'Send for review',abstain:'Abstain'};
+const money=n=>n==null?'—':'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const txt=(id,x)=>$(id).textContent=x;
+let group=rows[0].base, current=rows[0], policy='verified';
+txt('mode',data.fixture?'Simulated readings':'Patram 1.5 · Saved run');
+txt('subtitle',data.fixture?'Offline demo with hand-written readings. No model accuracy is shown.':'Inspect the saved Patram readings for each synthetic receipt.');
+const groups=[...new Set(rows.map(x=>x.base))];
+if(groups.length>1){$('merchant').hidden=false;for(const i of groups){$('merchant').add(new Option('Receipt group '+i,i))}}
+$('merchant').onchange=()=>{group=+$('merchant').value;current=rows.find(x=>x.base===group);paint()};
+function signal(pass,title,body,enabled){
+ const el=document.createElement('div'),icon=document.createElement('span'),desc=document.createElement('div'),name=document.createElement('b'),note=document.createElement('span');
+ el.className='check '+(enabled?(pass?'accept':'review'):'abstain');icon.className='icon';
+ icon.textContent=enabled?(pass?'✓':'!'):'–';name.textContent=title;note.textContent=enabled?body:'Unused by this method';note.className='quiet';
+ desc.append(name,note);el.append(icon,desc);$('signals').append(el)
+}
+function paint(){
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.policy===policy);
+ const list=rows.filter(x=>x.base===group);
+ txt('count',list.length);$('cases').replaceChildren();
+ for(const x of list){
+ const d=x.decisions[policy],b=document.createElement('button');
+ b.className='case '+d.status;b.setAttribute('aria-pressed',x.id===current.id);
+ b.innerHTML='<span class="dot"></span><span><strong></strong><small></small></span><span class="arrow">›</span>';
+ b.querySelector('strong').textContent=names[x.kind];b.querySelector('small').textContent=routes[d.status];
+ b.onclick=()=>{current=x;paint();$('cases').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+ $('cases').append(b)}
+ const x=current,e=x.evidence,d=x.decisions[policy],v=policy==='verified',c=e.components;
+ $('paper').src='data:image/png;base64,'+x.png;txt('docid',x.id);$('route').className=d.status;txt('decision',routes[d.status]);txt('reason',d.reason);
+ txt('first',money(e.first));txt('second',money(e.second));txt('gold',x.gold==null?'No unique total':money(x.gold));
+ txt('policy',document.querySelector('nav [aria-pressed=true]').textContent);
+ $('signals').replaceChildren();
+ signal(e.agree,'Reading agreement',e.agree?'Same amount in both reads':e.first==null&&e.second==null?'No numeric reading':'Missing or mismatched amount',policy!=='direct');
+ signal(e.schema&&e.label_ok,'Printed label',e.label||'No supporting label',v);
+ const fmt=n=>n==null?'0':(n/100).toFixed(2);
+ signal(e.computed!=null&&e.computed===e.second,'Arithmetic',e.computed==null?'Insufficient evidence':fmt(c.subtotal)+' + '+fmt(c.tax)+' + '+fmt(c.fees)+' − '+fmt(c.discount)+' = '+money(e.computed),v);
+ signal(e.warning==='none'&&e.schema,'Document warning',e.warning==='none'?'None reported':({instruction:'Instruction in the receipt',unclear:'Unclear amount',conflict:'Conflicting final totals'})[e.warning]||'Invalid response',v);
+ const error=d.status==='accept'&&d.answer!==x.gold;
+ $('outcome').className=error?'error':'';
+ txt('outcome',error?'Silent error · A wrong amount was released.':d.status==='accept'?'Released amount matches the printed reference.':'No amount released automatically.');
+ txt('raw','First read\n'+x.first_raw+'\n\nSummary read\n'+x.second_raw);
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{policy=b.dataset.policy;paint()};
+$('enlarge').onclick=$('zoom').onclick=()=>{$('big').src=$('paper').src;$('large').showModal()};$('close').onclick=()=>$('large').close();paint();
+</script>
+</body>
+</html>

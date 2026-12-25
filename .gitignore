@@ -1,0 +1,11 @@
+.env*
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+runs/
+*.log
+*.safetensors
+.cache/
+*.zip
+*.parquet
