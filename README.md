@@ -89,6 +89,13 @@ Before submitting, inspect the actual evidence. Check whether arithmetic and pri
 - [Park et al., CORD](https://github.com/clovaai/cord), Document Intelligence Workshop at NeurIPS 2019. Dataset by NAVER CLOVA under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes in this evaluation are field selection and numeric normalization.
 - [Track details and judging guidance](https://bharatgen.hackerearth.com/).
 
+## Team — Neural Nomads
+
+- Sabarish R
+- Sanjai R
+- Sengan S
+- Shafeeq S
+
 ## Evaluation Status
 
 This repository includes the patched structured-retry revision (`evaluate.py`, `report.py`, `README.md`). Final GPU evaluation results on the 64 synthetic stress receipts and CORD v2 test split are **pending** until the running Colab session completes and `DocShield-results.zip` is reviewed. No measured benchmark scores are claimed here.
