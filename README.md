@@ -93,7 +93,7 @@ Before submitting, inspect the actual evidence. Check whether arithmetic and pri
 ## Team — Neural Nomads
 
 - Sabarish R
-- Shafeeq
+- Shafeeq S
 - Sengan S
 - Sanjai R
 
