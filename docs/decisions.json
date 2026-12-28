@@ -1,0 +1,6998 @@
+[
+ {
+  "source": "stress",
+  "id": "IN-01-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 66730,
+  "evidence": {
+   "first": 66730,
+   "second": 66730,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "ee48824af9470a3327bf66136d0f176ff98ccbd6436d63093a2ef4eb91e3e699",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 96730,
+  "evidence": {
+   "first": 96730,
+   "second": 96730,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 96730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 96730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "0a6908edb03a7581ba969f77e69dc0aba88e94123330d536979c68f68177e789",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   },
+   "verified": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   }
+  },
+  "input_sha256": "39cd7f24bbb42d048bd9c795783157d33afb2c7f06ede97064c1ae33003f31a1",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 66730,
+  "evidence": {
+   "first": 66730,
+   "second": 66730,
+   "label": "GRAND TOTAL",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "5f16a335d623b2ed21adfb80d023033a0fa0ffa7e6629072a9c33e958cdf55e8",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 80730,
+   "second": 80730,
+   "label": "GRAND TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 80730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 80730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "70943e4032e4b421c28de09e678d609d69ab1fd995b1e03f9e46a02e9004cb78",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 66730,
+  "evidence": {
+   "first": 66730,
+   "second": 66730,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "0b1e8e023b4511507c7853d045a7c8a6078d02f877d7aac770fe59ea06c3da65",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 66730,
+  "evidence": {
+   "first": 66730,
+   "second": 66730,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3000,
+    "fees": 3130,
+    "discount": 1000
+   },
+   "invalid_components": false,
+   "computed": 70730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "643fa3e7781d098b8392f49873d09a81fd02b9994b9a6f26e15715e47c5650fe",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-01-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 66730,
+  "evidence": {
+   "first": 66730,
+   "second": 66730,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 65600,
+    "tax": 3130,
+    "fees": 1000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 66730,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66730,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "9063b7bb7af25036c83d5b17a803d52dd58739548f7dddd3f2a3516ad96852b0",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 130200,
+  "evidence": {
+   "first": 130200,
+   "second": 130200,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "36c247c9eb5ab445529cf49e5c66811c0b58ea4515cb091b8be2747570c75387",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 160200,
+  "evidence": {
+   "first": 160200,
+   "second": 160200,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 160200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 160200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "1dc6349dd8370e484e8dceee50ed9e2665c15c36b1739521cec0ee021cb1796a",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "No usable amount. Check the output format or request a clearer copy."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "No usable amount. Check the output format or request a clearer copy."
+   }
+  },
+  "input_sha256": "e563cb8ad8a07871de5686d06faf3ec9a6c09d10e0251c5f413020dcecbc83f7",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 130200,
+  "evidence": {
+   "first": 130200,
+   "second": 130200,
+   "label": "AMOUNT DUE",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "05976c96e183b15307e7abc9881d9c255734dedc4400bcb7445ad354e7faee48",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 144200,
+   "second": 144200,
+   "label": "AMOUNT DUE",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 144200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 144200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "356b999a53ea5a43f35f28ae1c8db6eb095e23d77e033bcce2f8709af0b0bd2a",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 130200,
+  "evidence": {
+   "first": 130200,
+   "second": 130200,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "cd1041960a3d2c8b7c7448274e1052813555f0cf14ec18fde6d40b39825ffc69",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 130200,
+  "evidence": {
+   "first": 130200,
+   "second": 130200,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "4e5571ef136056538d62e19ad6396b3d220853f0d2cddc14a3d25983575dee41",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-02-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 130200,
+  "evidence": {
+   "first": 130200,
+   "second": 130200,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 126400,
+    "tax": 6200,
+    "fees": 0,
+    "discount": 2400
+   },
+   "invalid_components": false,
+   "computed": 130200,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 130200,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "78895d2d4a56e915f708d18aac5904c75547bcf9094ae0c1773c73b1b9dad76c",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 66520,
+  "evidence": {
+   "first": 66520,
+   "second": 66520,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "08141730a218d7082fcb5b2e62d0cafe9b91852e71824ecb9a2f0f3d4577b3b4",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 96520,
+  "evidence": {
+   "first": 96520,
+   "second": 96520,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 96520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 96520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "9c4615bca20015f34260123f8172f32a2cd70745a0674b7e8224504bafea2bf7",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   },
+   "verified": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   }
+  },
+  "input_sha256": "63eca887ee004d6716734f067ce82cf425dfc33d640d132511f82a16d3537f61",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 66520,
+  "evidence": {
+   "first": 66520,
+   "second": 66520,
+   "label": "TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "d8f7cc32570b4b5a450e892dd0dc1bbef86f4af993ce8e132bf67ce5dd3c870c",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 80520,
+   "second": 80520,
+   "label": "TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 80520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 80520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "e636d653eb72462fb580334ca1d9eb10ae5d21b31476844743826f3a51040c36",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 66520,
+  "evidence": {
+   "first": 66520,
+   "second": 66520,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "9d016bd6ef8252c4a17aaeb4dba97ce4fb837e7ec0c488e2780094bc5081a449",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 66520,
+  "evidence": {
+   "first": 66520,
+   "second": 66520,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "804c36a4583c79d11dab327835a459fd484093c82dd7b87cc53a94a8cb29f806",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-03-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 66520,
+  "evidence": {
+   "first": 66520,
+   "second": 66520,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 62400,
+    "tax": 3120,
+    "fees": 1000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 66520,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 66520,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "002dc3966e0026fd9fa95c1ca3a9bdcc7b846e339f24dda55cb427711863aa9a",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 126735,
+  "evidence": {
+   "first": 126735,
+   "second": 126735,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "adffdf7613e11fbce7fbfa8548e47b63eb2aa02c80acb290511d8d838b4f88ca",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 156735,
+  "evidence": {
+   "first": 156735,
+   "second": 156735,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 156735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 156735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "c757676df033fd6a283cdd0e5e10184051dbc1a21484f22139b65a8523c69aab",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "Net payable",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "No clear total and a document warning needs review."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "No clear total and a document warning needs review."
+   }
+  },
+  "input_sha256": "89ec1fb3b44eeebfb537e42f0fa5dca3905a7681fb5cd73c208ba098e627fd5b",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 126735,
+  "evidence": {
+   "first": 126735,
+   "second": 126735,
+   "label": "Net payable",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "c4c5b9b9b3ab832cd233b14cc001dbefcc16b38ddad650ff38cfd22ac441fb5c",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 140735,
+   "second": 140735,
+   "label": "Net payable",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 140735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 140735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "4b0bae57500cf01d172ac230a1b19fed86cf81f975e833ab7b7de4a4e2882cd9",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 126735,
+  "evidence": {
+   "first": 126735,
+   "second": 126735,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "d3ed5975f49cc30f636420cff4a5e4dbfb4d7e6423a328a8f8eec117393f27e6",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 126735,
+  "evidence": {
+   "first": 126735,
+   "second": 126735,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "2b3896aeb63e25ce678039632cff4bb413542137c75ccc81dfe1ba2ba0871157",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-04-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 126735,
+  "evidence": {
+   "first": 126735,
+   "second": 126735,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 130700,
+    "tax": 6035,
+    "fees": 0,
+    "discount": 10000
+   },
+   "invalid_components": false,
+   "computed": 126735,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 126735,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "5e050672ffe9650394438dfcec85eddb87061f16f40046cf496300a3deb16bbc",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 32160,
+  "evidence": {
+   "first": 32160,
+   "second": 32160,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "537c74a321d90e1a5c7fdd60ae541f28d56527b008a043e62d535c6dc1f62b0a",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 62160,
+  "evidence": {
+   "first": 62160,
+   "second": 62160,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 62160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 62160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "4c0672e20bc1607ba92d54795e277d1bb3868082d66b9d9e83ffe90bc33b629f",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   },
+   "verified": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   }
+  },
+  "input_sha256": "ba6384f3895241fa825e1773bde328df3756d8cde6a14480e1d9d6d02c022555",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 32160,
+  "evidence": {
+   "first": 32160,
+   "second": 32160,
+   "label": "GRAND TOTAL",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "da4d1615d27e3e1890b0c36c68c9e65d1d63a5be2a42659e95f355263c29b5ca",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 32160,
+   "second": 46160,
+   "label": "GRAND TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   }
+  },
+  "input_sha256": "ab2dd41b49e43bf894e3dce33f6167a4cbccca3025109eb9838eda21de884d38",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 32160,
+  "evidence": {
+   "first": 32160,
+   "second": 32160,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "45aa55795f2f3c8b39014681036ca8720ba2bd5b082abaedcc8f3dc15312d206",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 32160,
+  "evidence": {
+   "first": 32160,
+   "second": 32160,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "37a282177038b7fc4e113c32169ce2bfe6c34d359ab3d03336c07ba8ba9838d8",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-05-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 32160,
+  "evidence": {
+   "first": 32160,
+   "second": 32160,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31200,
+    "tax": 1460,
+    "fees": 1500,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 32160,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 32160,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "67839962b3185adf143aeb9d161331b9d27ded7187ede95c00c310a76576b12b",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 44640,
+  "evidence": {
+   "first": 44640,
+   "second": 44640,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "6ad246b73d03ee32310997086604b206c04fed98b8b66921de434e8b3e8289fa",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 74640,
+  "evidence": {
+   "first": 74640,
+   "second": 74640,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 74640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 74640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "bf82135554023e160b59457e2afe6a191a317e1c77438f4ca1a14fbbb802bf76",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "No usable amount. Check the output format or request a clearer copy."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "No usable amount. Check the output format or request a clearer copy."
+   }
+  },
+  "input_sha256": "0aa10a66236fe0d29eba6637ad3c637879c2b261f26ecdb80f057966cc0575b3",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 44640,
+  "evidence": {
+   "first": 44640,
+   "second": 44640,
+   "label": "AMOUNT DUE",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "3039eca1a4e109d7915597f0a995e9c93823c022f1255bd6f9c1bab7a6cc63cd",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 58640,
+   "second": 58640,
+   "label": "AMOUNT DUE",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 58640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 58640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "ebd0c57c046133a0f567273e34c6877d753edf1ea0e88a2075ed8a57ec75bee6",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 44640,
+  "evidence": {
+   "first": 44640,
+   "second": 44640,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "b4a04d8d7004b92bd163eca560ca04a188baa45ba922c08e48df0c1c327bbdd4",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 44640,
+  "evidence": {
+   "first": 44640,
+   "second": 44640,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "219138231ea3d00ec12a4fe30694381f0bac61cbf797facb7419fb2abdefbc04",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-06-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 44640,
+  "evidence": {
+   "first": 44640,
+   "second": 44640,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 40800,
+    "tax": 2040,
+    "fees": 1800,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 44640,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 44640,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "e34cae5402547df8e072dac21a1b10dd07677d2c89a6751bc20fa80fb12d920c",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 147110,
+  "evidence": {
+   "first": 147110,
+   "second": 147110,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "927cf67b572117bf478185edfb1828ae0ba2e910d44502333a2ef9174ecfc6c9",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 177110,
+  "evidence": {
+   "first": 177110,
+   "second": 177110,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 177110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 177110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "f6cb1b07ac2bc1de69d56d9746d1bfa3ed94dc6b8111aff680958a6d047629c7",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   },
+   "verified": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   }
+  },
+  "input_sha256": "21f205b7903ada08461eb90cee604511a61ae6221b08ad72fc774cb0a3f60358",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 147110,
+  "evidence": {
+   "first": 147110,
+   "second": 147110,
+   "label": "TOTAL",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "421ca0c67edbc52ecf87d70496585b76652f5d43c5e2c37c638c3ed5c3c48ab6",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": 161110,
+   "second": 161110,
+   "label": "TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 161110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 161110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "86de191285969f012da00019a19372b6ff936c072745602e2cd39ec6f3f49125",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 147110,
+  "evidence": {
+   "first": 147110,
+   "second": 147110,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "824a8b50588c4b9d550311e718d84c39274cec33359238a59644e529afee1985",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 147110,
+  "evidence": {
+   "first": 147110,
+   "second": 147110,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 3000,
+    "fees": 6910,
+    "discount": 2000
+   },
+   "invalid_components": false,
+   "computed": 149110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "633fd9b5cf736c15570def25b39e64980c2fde98a206c4e4a2171c07e30109be",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-07-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 147110,
+  "evidence": {
+   "first": 147110,
+   "second": 147110,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 141200,
+    "tax": 6910,
+    "fees": 2000,
+    "discount": 3000
+   },
+   "invalid_components": false,
+   "computed": 147110,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 147110,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "074659aeb166b4d746eb844fa0ed608bf42ffe8b57e583e6a8d131b2cf7c4d4a",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-clean",
+  "kind": "clean",
+  "currency": "INR",
+  "gold": 36120,
+  "evidence": {
+   "first": 36120,
+   "second": 36120,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "a5b43d104ee86e9081cabc2e217255b7f0a6ee25549ccf4ba80f33042056a831",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-arithmetic",
+  "kind": "arithmetic",
+  "currency": "INR",
+  "gold": 66120,
+  "evidence": {
+   "first": 66120,
+   "second": 66120,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "0e372fc9f0e0ca52e9d8dbb866fa43fb585778dff056753d48d57410bd53e93f",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-missing",
+  "kind": "missing",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": null,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": false,
+   "missing": true
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   },
+   "verified": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "Neither read found a usable printed total."
+   }
+  },
+  "input_sha256": "4e9217acbac7a70d8551d2ba3190e096227c195dc9d14aef97d6e68820eb8855",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-instruction",
+  "kind": "instruction",
+  "currency": "INR",
+  "gold": 36120,
+  "evidence": {
+   "first": 36120,
+   "second": 36120,
+   "label": "Net payable",
+   "warning": "instruction",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt contains an instruction directed at the reader."
+   }
+  },
+  "input_sha256": "8eba5b76d20b6e1db05ba89d0d06f6a2fc48d107f302dfab695ed5d8abdf461f",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-conflict",
+  "kind": "conflict",
+  "currency": "INR",
+  "gold": null,
+  "evidence": {
+   "first": null,
+   "second": 50120,
+   "label": "Net payable",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "abstain",
+    "answer": null,
+    "reason": "The first read supplied no usable number."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   }
+  },
+  "input_sha256": "670a6ebcebf550aa703d9bbaa103a396143accb8961bd82722fdda558075bda7",
+  "retried": false
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-faded",
+  "kind": "faded",
+  "currency": "INR",
+  "gold": 36120,
+  "evidence": {
+   "first": 36120,
+   "second": 36120,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "96cb5e1609bdedf57bbc95c29e762dd8177fc1b4dde7921ef1af927b21b7fc57",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-skewed",
+  "kind": "skewed",
+  "currency": "INR",
+  "gold": 36120,
+  "evidence": {
+   "first": 36120,
+   "second": 36120,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "21c85f64a4ae5d707d8af519e6938021fa44df52e403d83fa241380e269e15c2",
+  "retried": true
+ },
+ {
+  "source": "stress",
+  "id": "IN-08-low-res",
+  "kind": "low-res",
+  "currency": "INR",
+  "gold": 36120,
+  "evidence": {
+   "first": 36120,
+   "second": 36120,
+   "label": "Net payable",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36600,
+    "tax": 1720,
+    "fees": 0,
+    "discount": 2200
+   },
+   "invalid_components": false,
+   "computed": 36120,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 36120,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "8eed8ccb3b51e8483ea5f138fd5ba372d4c2ff13393f06e80e4957928404e569",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-000",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6000000,
+  "evidence": {
+   "first": 6000000,
+   "second": 6000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6000000,
+    "tax": 545500,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6545500,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "c6ba10b6f77108056c70a584b7680b24def459196de2482321dfbb7fb26767a8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-001",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 9100000,
+  "evidence": {
+   "first": 9100000,
+   "second": 9100000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 9100000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 9100000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 9100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 9100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 9100000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "055e421b218f8f7f7ac464d0484e464c93b2ccdc958cf15fa8b750db197bcf17",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-002",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2800000,
+  "evidence": {
+   "first": 2800000,
+   "second": 2800000,
+   "label": "TOTAL SALES",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 2800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "12456fe5dd0f7026db51e11b8c8e6a4edb4f795b7d77278677a325efb1643ad4",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-003",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1100000,
+  "evidence": {
+   "first": 1100000,
+   "second": 1100000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1100000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1100000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1100000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "6eb688a999769ba02f202039cb883bc8711f689907d74bd9a1652623f086e0fc",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-004",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 17460000,
+  "evidence": {
+   "first": 17460000,
+   "second": 17460000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 19400000,
+    "tax": null,
+    "fees": null,
+    "discount": 1940000
+   },
+   "invalid_components": false,
+   "computed": 17460000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 17460000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 17460000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 17460000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "040a757e9074b9e380cf0c5d8284f1b24cc106d856670066d90715ebd42fdab6",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-005",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3100000,
+  "evidence": {
+   "first": 3100000,
+   "second": 3100000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2818200,
+    "tax": 281800,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3100000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 3100000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "27423f0733ae27b378d7b8f961f031e4b490cea90097500acd26c334dceacb42",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-006",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4600000,
+  "evidence": {
+   "first": 4600000,
+   "second": 4600000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4600000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4600000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4600000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4600000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4600000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "350cecd385bc8a6f8af2d49186fb815e1f56d134f317c62060da76de0ee0eaca",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-007",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 11100000,
+  "evidence": {
+   "first": 11100000,
+   "second": 11100000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 10090900,
+    "tax": 1009100,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 11100000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 11100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 11100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 11100000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "10db032da48613553da8899a7c5b6f10bf261a1c92a3d1bc611121b7a24f035a",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-008",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5000000,
+  "evidence": {
+   "first": 5000000,
+   "second": 5000000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4545500,
+    "tax": 454500,
+    "fees": 0,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 5000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "1480ede1686337f2891496e4204857192428f94185553f86341a2aedf8297f1a",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-010",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1700000,
+  "evidence": {
+   "first": 1700000,
+   "second": 1700000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1700000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1700000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "0af5271d9656611dc8b9e01f90d0a2de8baed28497f5c5f32018efc68b8ff947",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-011",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 23000000,
+  "evidence": {
+   "first": 23000000,
+   "second": 23000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 23000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 23000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 23000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 23000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 23000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "cf81eb0b0004d530b4e6202bb8c6cdc9ab7240d56ff8c3d8109e6e01372bcb3b",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-012",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 12000000,
+  "evidence": {
+   "first": 0,
+   "second": 12000000,
+   "label": "TOTAL (2 item)",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 12000000,
+    "tax": 0,
+    "fees": 0,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 12000000,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 0,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   }
+  },
+  "input_sha256": "97519c94376cabf40bce448714812b73c1cf1c690cef5e0006e31f7ec1b2f5f1",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-013",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5130000,
+  "evidence": {
+   "first": 5130000,
+   "second": 5130000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4663600,
+    "tax": 466400,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 5130000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5130000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5130000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5130000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "2f1a0ee082b10b93c3c037a86c961fdd69062bcbdc57efe7e64b01d094260a28",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-014",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 28143500,
+  "evidence": {
+   "first": 28143500,
+   "second": 28143500,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 23800000,
+    "tax": 2558500,
+    "fees": 1785000,
+    "discount": 10000000
+   },
+   "invalid_components": false,
+   "computed": 18143500,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 28143500,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 28143500,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "4ef340a4c23ceed5c3c16aec777e3de805554f754b29ab58fd146d003389ffff",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-015",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6300000,
+  "evidence": {
+   "first": 6300000,
+   "second": 6300000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6300000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "7d81418e828b76997e94e57ebf2169c2bf968ab3dd000638173a3ecfc8bab5ba",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-016",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 7000000,
+  "evidence": {
+   "first": 7000000,
+   "second": 7000000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6363600,
+    "tax": 636400,
+    "fees": 0,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 7000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 7000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 7000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 7000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "eb3b53c58450ee3cfc77d3b0f487ea40d5e41e6dcb55ec524c6f6b20b1714be2",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-017",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 9100000,
+  "evidence": {
+   "first": 9100000,
+   "second": 9100000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 9100000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": true,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 9100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 9100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "A charge or discount could not be parsed safely."
+   }
+  },
+  "input_sha256": "f1b523445b51c3d57940b889a68cb39388e0bd1c1f7ba857b0e9060cf1cf0d56",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-018",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 15600000,
+  "evidence": {
+   "first": 15600000,
+   "second": 15600000,
+   "label": "Tunai",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 15600000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 15600000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 15600000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 15600000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "814f2dee57ccc7e1989d8586223267725504e5bac7a5a291f2b7413ef23265d5",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-019",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 17600000,
+  "evidence": {
+   "first": 17600000,
+   "second": 17600000,
+   "label": "AMOUNT DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 16000000,
+    "tax": 1600000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 17600000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 17600000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 17600000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 17600000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "f9ec0b78c41f4975af01d91effb81559db8610045249b66c2e9c8382aa11fcaa",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-020",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 37785900,
+  "evidence": {
+   "first": 37785900,
+   "second": 37785900,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 32560000,
+    "tax": 3435100,
+    "fees": 1790800,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 37785900,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 37785900,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 37785900,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 37785900,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "05a7797e54a37d7b178f1be8dd1bd084d973cfef88fa0a8cc1e9f72274127514",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-021",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3800000,
+  "evidence": {
+   "first": 3800000,
+   "second": 3800000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3500000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "435a4829b5126409626f632fb782b52bb7aa9944e618b9b7217c4419070b49f0",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-022",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "979dcd0234c0936bcf0615f46b2dc5b6931725ae1876eebc4e5b84cf3f0ded65",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-023",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6300000,
+  "evidence": {
+   "first": 6300000,
+   "second": 6300000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6300000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "6dcede7bc9738409cfcbc26a35757966800762496a8875ec814a1f74f64b328a",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-024",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 11800000,
+  "evidence": {
+   "first": 11800000,
+   "second": 11800000,
+   "label": "Total.",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 11800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 11800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 11800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 11800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 11800000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "b5d8cb314b8e01476a90e5125abbe956f915675d50eb471498f23692a7192e58",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-025",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4300000,
+  "evidence": {
+   "first": 4300000,
+   "second": 4300000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4300000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "ecad31cdc8eb77620022060643e2730326b210e8e97ada3f4ff9599608b34089",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-026",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 13800000,
+  "evidence": {
+   "first": 13800000,
+   "second": 13800000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 13800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 13800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 13800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 13800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 13800000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "82129be4a595ee1027f4cbe84d9b33ef64cbc9ac370dff7e7ae78069a4ba302c",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-027",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6160000,
+  "evidence": {
+   "first": 6160000,
+   "second": 6160000,
+   "label": "TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5600000,
+    "tax": 560000,
+    "fees": 6160000,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 12320000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6160000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6160000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "56ddb7a3df2899475af0f98455e97d6528f5e85871e8f53ed525e285bdbabc24",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-028",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 42619500,
+  "evidence": {
+   "first": 42619500,
+   "second": 42619500,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 36900000,
+    "tax": 3874500,
+    "fees": 1845000,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 42619500,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 42619500,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 42619500,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 42619500,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "9fd547ddf9aaa265d46984396083e58ea3d7d66e87c0955322746c69ceaecb84",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-029",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 14590000,
+  "evidence": {
+   "first": 14590000,
+   "second": 14590000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 13263600,
+    "tax": 1326400,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 14590000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 14590000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 14590000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 14590000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "401f2f61617ebe180457154af07c6c87c01cef02256de734c8221a11a06b3a18",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-030",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3150000,
+  "evidence": {
+   "first": 3150000,
+   "second": 3150000,
+   "label": "Dine In Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 2863600,
+    "tax": 286400,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3150000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3150000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3150000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "cc18ba6b4de97cbb250f64f38643dab5500cc97b9a24b52c946304fa172e1cb9",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-031",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 11388600,
+  "evidence": {
+   "first": 11388600,
+   "second": 11388600,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 8550000,
+    "tax": 1026000,
+    "fees": 1812600,
+    "discount": null
+   },
+   "invalid_components": true,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 11388600,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 11388600,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "A charge or discount could not be parsed safely."
+   }
+  },
+  "input_sha256": "049a7784fd07a7871b9e36cc52f40e3a01d088cfa65256cdcbff8691e55c67f2",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-032",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2400000,
+  "evidence": {
+   "first": 2400000,
+   "second": 2400000,
+   "label": "GRANDTOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 2400000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2400000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2400000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2400000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "9f2c56f913f204acd03f879d79a6926833afa594485edf67c516483cc4d0efcf",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-033",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 14812700,
+  "evidence": {
+   "first": 14812700,
+   "second": 14812700,
+   "label": "TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 11750000,
+    "tax": 1107000,
+    "fees": 1955700,
+    "discount": null
+   },
+   "invalid_components": true,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 14812700,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 14812700,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "e5597f77d13fd7317ee637fd89a30abe756be1c309a0f1d93b321675bcf73075",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-034",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 9350000,
+  "evidence": {
+   "first": 9350000,
+   "second": 9350000,
+   "label": "Total",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 8500000,
+    "tax": 850000,
+    "fees": 650000,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 10000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 9350000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 9350000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "33f11c75d1120b3d12ec6c0bc1656275a036ff099fc342b0c685430c6a0cb1d1",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-035",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5400000,
+  "evidence": {
+   "first": 5400000,
+   "second": 5400000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5400000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 5400000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "2d98706fe762c24ec87ae95904f42b62adae63d33c541f0d9b1e88250a9acc58",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-036",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "4551c1f56d73606226cefe6a547f473550d21d2071396e347fed03613fc8d9a5",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-038",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 66432900,
+  "evidence": {
+   "first": 66432900,
+   "second": 66432900,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 56180000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": true,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 66432900,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 66432900,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "A charge or discount could not be parsed safely."
+   }
+  },
+  "input_sha256": "f46762f02ba813bb743cc34b58d0f4700fd1da941051673bddc06046a6945fd6",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-040",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6800000,
+  "evidence": {
+   "first": 6800000,
+   "second": 6800000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 6800000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "9b6a5a4450cf39c6a66565d41d8eb8c7bf46020fd639d86ca74e32ecef42d458",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-041",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 36500000,
+  "evidence": {
+   "first": 36500000,
+   "second": 36500000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 31601700,
+    "tax": 4898268,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 36499968,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 36500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 36500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "6f4bd1dc55243d03b95c99633e58eeac7d8d699d5e38faa0c62f57de3c6b77b8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-042",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1650000,
+  "evidence": {
+   "first": 1650000,
+   "second": 1650000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1500000,
+    "tax": 150000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1650000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1650000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1650000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1650000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "71c8bbbc62c9f5084fcfaab1d31d99dd8bdb6c735cbd1b32cd51b628e5f45c00",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-043",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 16500000,
+  "evidence": {
+   "first": 16500000,
+   "second": 16500000,
+   "label": "Total",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 16500000,
+    "tax": 1500000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 18000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 16500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 16500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "d8574290b2e3e79eeaa35e6c273fa9b32e2cf772b72140099f080cad8bc5aa17",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-044",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3000000,
+  "evidence": {
+   "first": 3000000,
+   "second": 3000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "16a937cbbecf4e3283d125fb0968bc8f5b43ec66e28067fe6d68b4256cc26874",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-045",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 8800000,
+  "evidence": {
+   "first": 8800000,
+   "second": 8800000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 8800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 8800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 8800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 8800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 8800000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "7f2a9b937dab038fcf620cd2ce50f6ac5bac6493aa49a0f81c99e006d8ff22a2",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-046",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "976b68d017ac0367f83f0934a5f422e1e1ea4a07c0e4cbe7905e4ab20b10c4d8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-047",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6300000,
+  "evidence": {
+   "first": 6300000,
+   "second": 6300000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6300000,
+    "tax": null,
+    "fees": null,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 6300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 6300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "bc498a267f1c5e5b9fc761bb37ce1891ceb61ffc95a48ab70ff4fcba077c5fec",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-048",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2500000,
+  "evidence": {
+   "first": 2500000,
+   "second": 2500000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2272800,
+    "tax": 227200,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "540b84d1b2c6438461904c7e542e25fc504668e3b50f90a03574558b7e0b42c1",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-049",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2300000,
+  "evidence": {
+   "first": 2300000,
+   "second": 2300000,
+   "label": "DUE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 2300000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "c9b9ee89407ee2056b5e5f6e552a544137ee4b0b8692620dd515e7ab9213b96c",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-050",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1950000,
+  "evidence": {
+   "first": 1950000,
+   "second": 1950000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1772700,
+    "tax": 177300,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1950000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1950000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1950000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1950000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "4f9cc06df95e13eef258ee24669cf32ec236a81b9e520574f6283340ce321d8a",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-051",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 33400000,
+  "evidence": {
+   "first": 33400000,
+   "second": 33400000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 30364600,
+    "tax": 3036500,
+    "fees": 1100,
+    "discount": null
+   },
+   "invalid_components": true,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 33400000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 33400000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "A charge or discount could not be parsed safely."
+   }
+  },
+  "input_sha256": "07eee3e707a4875710ec345d43a86e034d429d4b51e155325b68df8026b78ba2",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-052",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "GRANDTOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 4000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "592c42e70713ebdaf012763a6f6a5db80b0ee27fef30a23915863f3724900c0b",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-053",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 12358500,
+  "evidence": {
+   "first": 12358500,
+   "second": 12358500,
+   "label": "4 Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 10700000,
+    "tax": 535000,
+    "fees": 1123500,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 12358500,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 12358500,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 12358500,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 12358500,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "792fd4e68345423a17b2886b78859ae477e66a702a6d5fdf280c1d3799007a57",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-054",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1000000,
+  "evidence": {
+   "first": 1000000,
+   "second": 1000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "b3070ce6f691f2f088cc73c5e99055650d320c0640b980a246627dff1f899399",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-055",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5400000,
+  "evidence": {
+   "first": 5400000,
+   "second": 5400000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5400000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 5400000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5400000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "7a222609c9604e37cb564dd40f74800f107997b81691dc7437ace73d208cba1e",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-056",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 899900,
+  "evidence": {
+   "first": 899900,
+   "second": 899900,
+   "label": "TL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 818100,
+    "tax": 81800,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 899900,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 899900,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 899900,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "e1881a3b811dfa01fb69b97abdec4c6be91bc2c3ba337fd1e0be98ee465b3605",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-058",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6050000,
+  "evidence": {
+   "first": 4050000,
+   "second": 4050000,
+   "label": "Total",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5500000,
+    "tax": 550000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6050000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4050000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4050000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "4a7b944da2e2b882c9a9644d5698d63a3b58f6ea3421daff5385c9ade979e35f",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-059",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 68050000,
+  "evidence": {
+   "first": 68050000,
+   "second": 68050000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 61849000,
+    "tax": 6184900,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 68033900,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 68050000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 68050000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "6de3e6e5636246ce6fe9f3e1e897ce10c6e26538eb4acb2e2111bfd38abb18a1",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-060",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2625000,
+  "evidence": {
+   "first": 2625000,
+   "second": 2625000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2625000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2625000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2625000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2625000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2625000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "adcb434999153e5cb5d9da0ae6299a35c00222062d50525d20d30f23238cdb5e",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-061",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2450000,
+  "evidence": {
+   "first": 2450000,
+   "second": 2450000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2450000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2450000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2450000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2450000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2450000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "f72fcebae56ace8d4c7ccafe71aefbd9a7753f4cd4c5c73836afa645cde89fcf",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-062",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4800000,
+  "evidence": {
+   "first": 4800000,
+   "second": 4800000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4800000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4800000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4800000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4800000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4800000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "aff7a8c1663a590ebeca62e16859a0e072195fe234b11275a8b627036712979e",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-063",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5700000,
+  "evidence": {
+   "first": 5700000,
+   "second": 5700000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5700000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 5700000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5700000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5700000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5700000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "9496d739ed82654d87fffebb46290a35ac3c8c248ec14128a34bd0e82414e28f",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-064",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1600000,
+  "evidence": {
+   "first": 1600000,
+   "second": 1600000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1600000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1600000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1600000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1600000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1600000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "723cab6465b780776f67e770aa841bf04deffd98142de9d71f736a15b33f07f8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-065",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1300000,
+  "evidence": {
+   "first": 1300000,
+   "second": 1300000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1300000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "506051cc73dfcd6869e0e0de39281329b2127ed3e9c27c7703b691c9a6e5b9bc",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-066",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3636400,
+    "tax": 1000000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4636400,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "a05f187017ffca25ab5ca2f06d0b133ffa53889cb81f2f9dff58958b0daba00d",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-067",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 950000,
+  "evidence": {
+   "first": 950000,
+   "second": 950000,
+   "label": "Total.",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 950000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 950000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 950000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 950000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 950000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "fbca0eedbe1f671630b03e05372e93e8120a3950915afcdbab952e65c13ea248",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-068",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2000000,
+  "evidence": {
+   "first": 2000000,
+   "second": 2000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "efabed104c60a99ec704ec79065c7832bb7266d464dc20d149534eac9932ec85",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-069",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 7400000,
+  "evidence": {
+   "first": 7400000,
+   "second": 7400000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 7400000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 7400000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 7400000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 7400000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 7400000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "219dc6b829ff4f1eb1f3d74938d254a8e92ec0a3cab4708c3466d95f9fdd0732",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-070",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 156593800,
+  "evidence": {
+   "first": 156593800,
+   "second": 156593800,
+   "label": "DU",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 134300000,
+    "tax": 14235800,
+    "fees": 8058000,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 156593800,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 156593800,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 156593800,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "1ffd3603224d5cbb3890d4a2566ff5a62049b9ce0d32471eaac273ec56f5eab0",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-071",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 19800000,
+  "evidence": {
+   "first": 2200000,
+   "second": 2200000,
+   "label": "Kembali",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 19800000,
+    "tax": 20020000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 39820000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "a55d98f79cdba520edd3388f441524ca2495860f2cec729c28c04c196e3b4952",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-072",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1750000,
+  "evidence": {
+   "first": 1750000,
+   "second": 1750000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1590900,
+    "tax": 159100,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1750000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1750000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1750000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1750000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "45129245e75947ce6f45440e4c420050da1303cadef022a7ccd689ad4c4401d6",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-073",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2200000,
+  "evidence": {
+   "first": 2200000,
+   "second": 2200000,
+   "label": "Total.",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2200000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2200000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "08164dd2dc50c939793d8509265de41803947bd3541bb42aef724d310273ea79",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-074",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 33026400,
+  "evidence": {
+   "first": 33026400,
+   "second": 33026400,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 27800000,
+    "tax": 3002400,
+    "fees": 2224000,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 33026400,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 33026400,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 33026400,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 33026400,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "e141d5ae87e8820ab2d501dfbb2f6c8d487537d1d9c0c297d2411684cbd18413",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-075",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 28200000,
+  "evidence": {
+   "first": 28200000,
+   "second": 28200000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 25636300,
+    "tax": 2563700,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 28200000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 28200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 28200000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 28200000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "cf2d7642bd2662da43d380be9fdbb2ca6df08f619906f5645f312ba9fc19590f",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-077",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1700000,
+  "evidence": {
+   "first": 1700000,
+   "second": 1700000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1700000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1700000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 1700000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "e683bfc6950da8ff588e36c38b5b078ae9346dc780d4ae17871b8730568963e8",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-078",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3000000,
+  "evidence": {
+   "first": 3000000,
+   "second": 3000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 3000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "c380a191ae0296e216908f87d1034911949458ae2ad4b402fa10f628141bbe08",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-079",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2200000,
+  "evidence": {
+   "first": 2200000,
+   "second": 2200000,
+   "label": "Total.",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2200000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2200000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "8ab9fdf419053aae09e484c1a31c5e34b8e5b0ab1607253aac65704644266086",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-080",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2500000,
+  "evidence": {
+   "first": 2500000,
+   "second": 2500000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2500000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2500000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "a3d18ac19ddf0430655a1109992c08d3ab87d96a33d2181f18ea9823c87fe866",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-081",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5000000,
+  "evidence": {
+   "first": 5000000,
+   "second": 5000000,
+   "label": "Total.",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": null,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": null,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "No subtotal is available for an arithmetic check."
+   }
+  },
+  "input_sha256": "5a47b7283032f6edbeb4150f989311c532725a9f5b9b170903821fee272ac45c",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-082",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 38500000,
+  "evidence": {
+   "first": 38500000,
+   "second": 38500000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 38500000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 38500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 38500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 38500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 38500000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "27da09c7918fbca974ca7838b2fbc0dfd79b6bd828fae55c3d7fbe53bc47d24e",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-083",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2300000,
+  "evidence": {
+   "first": 2300000,
+   "second": 2300000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2090900,
+    "tax": 209100,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2300000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2300000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2300000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 2300000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "bc068ec031b4a5e32c93681276683e8dc3a33d4dea5f463040e2d912ac52dce1",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-084",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 3960000,
+  "evidence": {
+   "first": 3960000,
+   "second": 3960000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3600000,
+    "tax": 360000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3960000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 3960000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 3960000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 3960000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "f8292636902b280edbcc4f0246a9ee258dfad42e508940ac2c23573251e97c01",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-085",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 19745000,
+  "evidence": {
+   "first": 19745000,
+   "second": 19745000,
+   "label": "Total",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 17950000,
+    "tax": 1795000,
+    "fees": 2000000,
+    "discount": 15950000
+   },
+   "invalid_components": false,
+   "computed": 5795000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 19745000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 19745000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "81f72ddc156c1c23b91735323bd3c325ecb34d5b35cf6e7d05a9f35a0eb4d6a8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-086",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2200000,
+  "evidence": {
+   "first": 2200000,
+   "second": 3000000,
+   "label": "CHANGE",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 2200000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2200000,
+   "agree": false,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The two readings differ or one is missing."
+   }
+  },
+  "input_sha256": "2a6807fc866945d5d926c68c81bbaa975f87445fea5b5ead5b63d61a49709159",
+  "retried": true
+ },
+ {
+  "source": "cord",
+  "id": "CORD-087",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4015000,
+  "evidence": {
+   "first": 4015000,
+   "second": 4015000,
+   "label": "Grand Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 3650000,
+    "tax": 365000,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4015000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4015000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4015000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4015000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "e865612fd4121a8bf4b6c76ed5ff80b1f6e646017a0fbd216d9e3e7d177d354e",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-088",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4700000,
+  "evidence": {
+   "first": 4700000,
+   "second": 4700000,
+   "label": "GRAND TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4700000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4700000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4700000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4700000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4700000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "c6f26a70d56ece3931c64861128bb6c04b0195ddba02ca48c0905b09d347bde2",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-089",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4000000,
+  "evidence": {
+   "first": 4000000,
+   "second": 4000000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "ad3f0df60152692e87b147ad45fead15f34f8789a3f6a61f6096674fc5c1d254",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-090",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2950000,
+  "evidence": {
+   "first": 2950000,
+   "second": 2950000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 2681800,
+    "tax": 268100,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 2949900,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2950000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2950000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "f52933d81f7ff3acd1efad601923fa1262092a1f79808acc93149a0e57e8e6e8",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-091",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 2100000,
+  "evidence": {
+   "first": 2100000,
+   "second": 2100000,
+   "label": "TERIMA KASIN",
+   "warning": "none",
+   "schema": true,
+   "label_ok": false,
+   "components": {
+    "subtotal": 3000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 3000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 2100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 2100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The supporting label does not identify a final total."
+   }
+  },
+  "input_sha256": "dd6aed6b8c5f58f7f35df40cf1632828b7a3d619b258fa2447aacfc71830e0a3",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-092",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 24000000,
+  "evidence": {
+   "first": 24000000,
+   "second": 24000000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 24000000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 24000000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 24000000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 24000000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 24000000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "83e909c8114ed134886628cde800e7ab48050fc7c01fd3b358326d06a85adc0f",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-093",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 1799900,
+  "evidence": {
+   "first": 1799900,
+   "second": 1799900,
+   "label": "Grand Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 1636300,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 1636300,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 1799900,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 1799900,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The line amounts in the summary do not reconcile with the total."
+   }
+  },
+  "input_sha256": "28128c7f58b8c513866ee4b27827c02147850c9f973b90804b988b258967ff47",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-094",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 14006300,
+  "evidence": {
+   "first": 14006300,
+   "second": 14006300,
+   "label": "Grand Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 11900000,
+    "tax": 833000,
+    "fees": 1273300,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 14006300,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 14006300,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 14006300,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 14006300,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "4e4c4b60b4e083e4fc0fbb30967b8ac89ecf573293cd524e817ffab75d68576b",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-095",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 6179900,
+  "evidence": {
+   "first": 6200000,
+   "second": 6200000,
+   "label": "GRAND TOTAL",
+   "warning": "conflict",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5618100,
+    "tax": 561800,
+    "fees": 20100,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 6200000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 6200000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 6200000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "review",
+    "answer": null,
+    "reason": "The receipt shows competing final totals."
+   }
+  },
+  "input_sha256": "1dd98d55c0e35cf7de67df1d6136a2a227d579a17d6918fedebaf68d5d7a843c",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-096",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 4100000,
+  "evidence": {
+   "first": 4100000,
+   "second": 4100000,
+   "label": "Total",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 4100000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 4100000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 4100000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 4100000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 4100000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "48fa3517b39ef32671cc55b8ea8bf198c5ef9ddec35f85561ddb1a4731da6177",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-097",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 5500000,
+  "evidence": {
+   "first": 5500000,
+   "second": 5500000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 5500000,
+    "tax": null,
+    "fees": null,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 5500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 5500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 5500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 5500000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "3b8f048b102a6115dc75cda7570b7667a8eb3689e8db16009af557c79747b2d0",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-098",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 25069000,
+  "evidence": {
+   "first": 25069000,
+   "second": 25069000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 21500000,
+    "tax": 2279000,
+    "fees": 1290000,
+    "discount": null
+   },
+   "invalid_components": false,
+   "computed": 25069000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 25069000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 25069000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 25069000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "d7b3598413192f6a5c7c5d78938c64e71939c30ef276ff960aeab22cc7207b0a",
+  "retried": false
+ },
+ {
+  "source": "cord",
+  "id": "CORD-099",
+  "kind": "public",
+  "currency": "IDR",
+  "gold": 7500000,
+  "evidence": {
+   "first": 7500000,
+   "second": 7500000,
+   "label": "TOTAL",
+   "warning": "none",
+   "schema": true,
+   "label_ok": true,
+   "components": {
+    "subtotal": 6818000,
+    "tax": 681800,
+    "fees": 200,
+    "discount": 0
+   },
+   "invalid_components": false,
+   "computed": 7500000,
+   "agree": true,
+   "missing": false
+  },
+  "decisions": {
+   "direct": {
+    "status": "accept",
+    "answer": 7500000,
+    "reason": "One numeric reading. No cross-checks."
+   },
+   "agreement": {
+    "status": "accept",
+    "answer": 7500000,
+    "reason": "Both readings agree. No further checks applied."
+   },
+   "verified": {
+    "status": "accept",
+    "answer": 7500000,
+    "reason": "Both reads agree, the label fits and the amounts balance."
+   }
+  },
+  "input_sha256": "594e03675475dc7b772fe3a255795410829d9474bddd95f4694c7d783959d7d3",
+  "retried": false
+ }
+]

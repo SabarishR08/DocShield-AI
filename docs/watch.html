@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocShield AI | Receipt walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 5% 48px;max-width:1250px;background:#102737;color:#f4f8fa;font:16px/1.5 "Segoe UI",sans-serif}nav,footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:#78efce;text-underline-offset:4px}
+h1{font-size:clamp(26px,4.5vw,44px);line-height:1.1;letter-spacing:-.03em;margin-bottom:10px}p,span{color:#c3d3df}video{width:100%;border:1px solid #395265;border-radius:9px;display:block;margin:24px 0}button{color:white;background:#1c3c50;border:1px solid #476274;border-radius:8px;font:inherit;padding:10px 16px;cursor:pointer}button:hover,button:focus{background:#245a64}section{display:flex;flex-wrap:wrap;gap:8px}footer{margin:32px 0;border-top:1px solid #395265;padding-top:20px}
+</style></head><body>
+<nav><a href="index.html">← DocShield AI</a><span>Neural Nomads &nbsp; / &nbsp; Track 3</span></nav>
+<main><h1>When two readings agree and both are wrong</h1>
+<p>A 77-second walkthrough of the saved evaluation. Select a chapter or try the examples in the receipt explorer.</p>
+<video controls playsinline preload="metadata" src="DocShield-Demo.mp4" aria-label="Captioned DocShield receipt walkthrough"> <a href="DocShield-Demo.mp4">Download the video</a></video>
+<section aria-label="Chapters"><button data-time="0">0:00 &nbsp; Conflicting totals</button><button data-time="18.2">0:18 &nbsp; Accept</button><button data-time="26">0:26 &nbsp; Abstain</button><button data-time="32.6">0:33 &nbsp; False rejection</button><button data-time="52.5">0:53 &nbsp; Benchmarks</button></section>
+<p>Both prompts read ₹667.30 on a tilted receipt. The audit reconstructed ₹707.30, so a reviewer had to check a correct answer. Across 159 receipts, full checks blocked all 11 observed errors and withheld 46 correct first readings.</p>
+<footer><a href="index.html#case=IN-01-conflict&policy=agreement">Compare policies</a><a href="index.html#case=IN-01-skewed">Inspect the tilted scan</a><a href="DocShield-Demo.mp4" download>Download MP4</a><a href="DocShield-Presentation.pptx">Presentation</a></footer>
+</main><script>const v=document.querySelector('video');for(const b of document.querySelectorAll('button'))b.onclick=()=>{v.currentTime=Number(b.dataset.time);v.play()}</script></body></html>

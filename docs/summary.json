@@ -1,0 +1,90 @@
+{
+  "stress": {
+    "direct": {
+      "n": 64,
+      "accepted": 55,
+      "wrong_accepted": 7,
+      "review": 0,
+      "abstain": 9,
+      "accepted_accuracy": 0.872727,
+      "coverage": 0.859375,
+      "review_rate": 0.0,
+      "abstain_rate": 0.140625,
+      "correct_release_rate": 0.75,
+      "false_release_on_unanswerable": 7,
+      "unanswerable": 16
+    },
+    "agreement": {
+      "n": 64,
+      "accepted": 54,
+      "wrong_accepted": 6,
+      "review": 5,
+      "abstain": 5,
+      "accepted_accuracy": 0.888889,
+      "coverage": 0.84375,
+      "review_rate": 0.078125,
+      "abstain_rate": 0.078125,
+      "correct_release_rate": 0.75,
+      "false_release_on_unanswerable": 6,
+      "unanswerable": 16
+    },
+    "verified": {
+      "n": 64,
+      "accepted": 30,
+      "wrong_accepted": 0,
+      "review": 29,
+      "abstain": 5,
+      "accepted_accuracy": 1.0,
+      "coverage": 0.46875,
+      "review_rate": 0.453125,
+      "abstain_rate": 0.078125,
+      "correct_release_rate": 0.46875,
+      "false_release_on_unanswerable": 0,
+      "unanswerable": 16
+    }
+  },
+  "cord": {
+    "direct": {
+      "n": 95,
+      "accepted": 95,
+      "wrong_accepted": 4,
+      "review": 0,
+      "abstain": 0,
+      "accepted_accuracy": 0.957895,
+      "coverage": 1.0,
+      "review_rate": 0.0,
+      "abstain_rate": 0.0,
+      "correct_release_rate": 0.957895,
+      "false_release_on_unanswerable": 0,
+      "unanswerable": 0
+    },
+    "agreement": {
+      "n": 95,
+      "accepted": 93,
+      "wrong_accepted": 3,
+      "review": 2,
+      "abstain": 0,
+      "accepted_accuracy": 0.967742,
+      "coverage": 0.978947,
+      "review_rate": 0.021053,
+      "abstain_rate": 0.0,
+      "correct_release_rate": 0.947368,
+      "false_release_on_unanswerable": 0,
+      "unanswerable": 0
+    },
+    "verified": {
+      "n": 95,
+      "accepted": 63,
+      "wrong_accepted": 0,
+      "review": 32,
+      "abstain": 0,
+      "accepted_accuracy": 1.0,
+      "coverage": 0.663158,
+      "review_rate": 0.336842,
+      "abstain_rate": 0.0,
+      "correct_release_rate": 0.663158,
+      "false_release_on_unanswerable": 0,
+      "unanswerable": 0
+    }
+  }
+}
