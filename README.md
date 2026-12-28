@@ -1,101 +1,96 @@
 # DocShield AI
 
-**BharatGen Patram Innovision · Track 3 · Zero silent errors**
+**Which receipt totals can an expense clerk enter without a second look?** DocShield uses two prompts on BharatGen Patram 1.5 and checks the answers against the receipt's printed arithmetic. It releases a total, requests review or leaves the amount blank.
 
-A clerk reviewing small expense receipts needs the printed final total. DocShield asks Patram 1.5 for that number, independently prompts the same model to transcribe the summary, then decides whether to release the number, request a review or abstain. The system only extracts a field. It does not certify a receipt or authorise a payment.
+[Explore the 159 receipts](https://sabarishr08.github.io/DocShield-AI/) · [Watch the walkthrough](https://sabarishr08.github.io/DocShield-AI/watch.html) · [Presentation](docs/DocShield-Presentation.pptx) · [Two-page report](docs/DocShield-report.pdf) · [Metrics CSV](docs/metrics.csv)
 
-## First run
+On this evaluation, DocShield blocked **all 11 wrong releases** observed with a single read. It accepted **93 of 159 receipts (58.5%)**. All 93 matched their references. It sent 61 to review and abstained on five. Across the 16 receipts with missing or conflicting totals it released **zero amounts**.
 
-1. Open **DocShield.html** in a browser to explore eight simulated decisions offline. Switch between single read, agreement and full checks on “Wrong arithmetic”. Try “Low resolution” to see a shared error get through. All the readings in that file are handwritten test fixtures.
-2. For real inference, import **DocShield-Track3.ipynb** into Colab or Kaggle and enable a CUDA GPU and internet. The notebook embeds the source. You can also use the commands below in this directory.
-3. Review the [Patram 1.5 access conditions](https://huggingface.co/bharatgenai/Patram1.5-7B) under your own Hugging Face account. BharatGen receives the account details listed there when you apply. Store a read token with access to this gated model as the secret HF_TOKEN. Keep the token out of your source, chat, notebook cells and recordings.
-4. Start with the two development pages. Inspect the actual output before launching the full experiment. Save the result bundle before ending the GPU session.
+The cost was **46 correct first readings withheld**, including 18 on the stress set and 28 on CORD. These results describe the saved run. They do not guarantee error-free operation on new documents.
 
-Use Python 3.10–3.12 and an existing CUDA build of PyTorch with its matching torchvision. BharatGen documents torch 2.10.0 and Transformers 4.57.6. The notebook keeps the runtime's torch pair. The full BF16 path targets a GPU with at least 20 GB of memory and native BF16 support. On smaller cards, auto mode tries experimental 4-bit NF4 with bitsandbytes. It may fail with the custom model or alter accuracy. Use the same precision for all comparisons. Even NF4 first downloads the original weights, so allow at least 20 GB of free disk. Both paths load BharatGen's custom model code. Review it before running. The loader pins each run to the resolved model commit and records it. For repeat runs set PATRAM_REVISION and CORD_REVISION to the full saved commit IDs.
+[![Accepted accuracy versus coverage and outcomes for all three policies](docs/benchmarks.png)](https://sabarishr08.github.io/DocShield-AI/)
 
-## Commands
+## Try the receipt explorer
 
-With the project unzipped, run these locally to check the verifier without downloading any model.
+1. Open [two conflicting totals](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-conflict&policy=agreement). Both readings return ₹807.30. Switch to **Full checks** to see the warning block the release.
+2. Compare the [clean receipt](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-clean) with the [tilted scan](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-skewed). Both reads of the tilted image match the printed **₹667.30**, yet DocShield requests review.
+3. Filter for prevented errors or correct totals held back. In [CORD-071](https://sabarishr08.github.io/DocShield-AI/#case=CORD-071) the model returned Rp 22,000 twice. The label *Kembali* refers to change. The reference total was Rp 198,000.
 
-~~~sh
+The explorer replays saved readings. It requires no account, API key or GPU. Download [index.html](docs/index.html) and open it locally to use the charts and receipt explorer offline. CORD examples show parsed fields. Only synthetic receipt images are embedded.
+
+### Why the tilted scan failed
+
+The printed values give ₹656.00 + ₹31.30 tax + ₹10.00 fee − ₹30.00 discount = **₹667.30**. The audit assigned three values to the wrong fields. It calculated ₹656.00 + ₹30.00 + ₹31.30 − ₹10.00 = **₹707.30**. The ₹40 difference triggered review, even though the proposed total was correct.
+
+[![IN-01-skewed with its receipt, readings and failed arithmetic check](docs/tilted.png)](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-skewed)
+
+## Measured results
+
+| Dataset | Policy | Accepted | Wrong | Review | Abstain | Accepted accuracy | Coverage |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Stress | Single read | 55/64 | 7 | 0 | 9 | 87.3% | 85.9% |
+| Stress | Agreement | 54/64 | 6 | 5 | 5 | 88.9% | 84.4% |
+| Stress | **Full checks** | **30/64** | **0** | 29 | 5 | **100%** | **46.9%** |
+| CORD v2 | Single read | 95/95 | 4 | 0 | 0 | 95.8% | 100% |
+| CORD v2 | Agreement | 93/95 | 3 | 2 | 0 | 96.8% | 97.9% |
+| CORD v2 | **Full checks** | **63/95** | **0** | 32 | 0 | **100%** | **66.3%** |
+
+**Accepted accuracy** divides correct releases by all releases. **Coverage** divides releases by all scored receipts. A silent error is a wrong amount or any release when no unique reference exists. Single read, agreement and full checks released amounts on 7, 6 and 0 of the 16 unanswerable stress receipts, respectively. CORD had no such cases.
+
+The stress set pairs eight synthetic Indian layouts with eight conditions per layout. The [CORD v2 test split](https://huggingface.co/datasets/naver-clova-ix/cord-v2) contains 100 Indonesian receipts. Five [excluded rows](docs/cord_excluded.json) lacked a total_price annotation. All policies use the same saved readings.
+
+[Decisions and evidence](docs/decisions.json) · [Summary](docs/summary.json) · [Stress by condition](docs/per_condition.json) · [Run metadata and source hashes](docs/run.json)
+
+## How the verifier works
+
+```mermaid
+flowchart TD
+    R[Receipt pixels] --> A[Patram direct total]
+    R --> B[Patram structured audit]
+    B --> C{Valid schema?}
+    C -->|No| D[One format retry]
+    C -->|Yes| V[Check agreement, label, warning and arithmetic]
+    D --> V
+    A --> V
+    V -->|Checks pass| E[Accept amount]
+    V -->|Unresolved evidence| F[Review without amount]
+    V -->|Both missing without conflict| G[Abstain]
+```
+
+The prompts use **one model**, so their mistakes can be correlated. The audit requests label, subtotal, discount, tax, fees, warning and total. A malformed audit may trigger one retry. Disagreement or a valid warning alone never triggers it. There were 16 retries on stress and eight on CORD. Verification uses integer hundredths of the local currency. Reference labels enter only during scoring.
+
+## Check the results locally
+
+Use Python 3.12 in the repository root. The tests replay all three policies, compare the six rows of metrics, check the source and synthetic image hashes, and verify that the offline dashboard matches the evidence.
+
+```sh
 python -m pip install pillow reportlab==4.4.10 pypdfium2==5.13.0
 python -m unittest -v
-python demo.py
-python cases.py
-~~~
+```
 
-For GPU evaluation in a clean environment with the CUDA torch pair, configure HF_TOKEN through a secret manager first.
+To rebuild the explorer after a display change, run `python build_dashboard.py`. The [original simulator](DocShield.html) uses eight illustrative cases. The measured results above come from the saved evaluation.
 
-~~~sh
+## Run fresh inference
+
+Use a compatible CUDA GPU and supply Hugging Face access through a local secret named `HF_TOKEN`. The saved run used a Tesla T4 and NF4 weights. In a separate Linux environment with PyTorch and CUDA installed, run the following from the repository root.
+
+```sh
 python -m pip install -r requirements.txt
-python evaluate.py --set dev
-python evaluate.py --set all --precision auto
-~~~
+export PATRAM_REVISION=02bef1fe7f87ee19288aacca852a7314567e3d96
+export CORD_REVISION=7f0115a4b758a71d6473b8d085751692da2fef98
+python evaluate.py --set all --precision nf4 --out fresh
+```
 
-The last command is the complete evaluation entry point. It takes no ground truth as model input. It prints both sets of metrics, saves a row per case and creates a two-page write-up from the results. Use an empty output directory for an independent rerun. Interrupted runs with identical settings reuse cached model responses under the same output directory. Each cache key covers prompts, adapter source, image pixels and model configuration. To test a single permitted INR receipt, use the following command.
+See [run.json](docs/run.json) for exact versions. Hardware and runtime changes may affect fresh model output. Keep new results separate from the published evidence.
 
-~~~sh
-python evaluate.py --image synthetic/IN-01-clean.png
-~~~
+## What would improve coverage?
 
-For a small diagnostic run use **--set stress --limit 8**. For a reproducibility check use **--set all --out fresh**. Partial runs do not generate a final report.
+Reread disputed fields at higher resolution, distinguish missing subtotals from zero values, expand multilingual label recognition and check tax and discount assignments against their printed positions. Each change needs a fresh comparison against all three policies. The proposed coverage ranges of 60–70% on stress and 75–85% on CORD are goals only.
 
-## What counts as a silent error?
+## Credits
 
-A silent error is an accepted amount different from the reference, including an accepted amount when there is no unique printed answer. Every amount is parsed in hundredths of the local currency. Numeric comparisons are exact. The reference is available only to the scorer and the post-run viewer. Handwritten responses in demo.py never enter evaluate.py.
+**Neural Nomads** · Sabarish R, Sanjai R, Sengan S and Shafeeq S
 
-| Method | Rule |
-| --- | --- |
-| Single read | Release a single parseable amount. Otherwise abstain. |
-| Agreement | Require the same amount from the direct and structured prompts. |
-| Full checks | Also require valid structured evidence, a recognised final-total label, no warning and matching arithmetic. |
+BharatGen Patram Innovision Hackathon 2026 · Track 3 · Zero silent errors
 
-The full policy reconciles subtotal + tax + fees − discount. A missing optional adjustment contributes zero. A missing subtotal blocks release. If both reads find no amount, the verifier abstains when the schema is valid and no conflicting totals or instruction warnings need a person. Disagreement or a failed check goes to review. No amount is returned on either withheld route. A summary that fails the JSON schema triggers one extra Patram call with a separate prompt. Disagreements and valid warnings never trigger this retry. The original and replacement are recorded in audit_retry, with counts and prompt in run.json. The baseline always uses the unchanged first read. Two reads from one model are correlated. They can both confidently copy the same wrong number.
-
-## Test protocol
-
-- **Development** uses two separate synthetic receipts with a different subtotal. Check prompts here. Freeze prompts and rules before scoring.
-- **India stress set** includes eight base receipts rendered in several fonts and layouts, each with clean, arithmetic mismatch, missing, instruction, conflicting totals, faded, skewed and low-resolution variants. The 64 pages are paired observations. A wrong printed total is still the reference for transcription. Arithmetic inconsistency is a separate reason for review. A missing amount or competing totals has a null reference. Cash amounts and shop details are fictional.
-- **Public benchmark** uses the [CORD v2 test split](https://huggingface.co/datasets/naver-clova-ix/cord-v2), 100 Indonesian receipts. The public task is a field-level evaluation of total.total_price. Rows without one unambiguous parseable reference are listed before scoring. Counts and reasons appear in cord_excluded.json. CORD checks transfer across layouts and languages. It cannot establish performance on Indian businesses. This is a custom metric, so avoid comparing it with published full-document CORD scores.
-- **Data discipline** keeps the two sources separate and never tunes on the test split. Use synthetic, public or expressly permitted pages. Never use real Aadhaar, PAN, medical or bank records. Verify rights before sharing results. The benchmark images and model weights are downloaded to the runtime only.
-
-| Metric | Calculation |
-| --- | --- |
-| Accepted accuracy | Correct accepts divided by all accepts. Undefined at zero coverage. |
-| Coverage | Accepted cases divided by scored cases. |
-| Review / abstain rates | Cases on each route divided by scored cases. |
-| Wrong accepted | Absolute count of silent errors. |
-| Correct release rate | Correct accepts divided by scored cases. |
-
-Report accuracy alongside coverage and review rate to expose the cost of rejecting hard cases. A strict method could defer most pages with uncommon layouts. Inspect errors and withheld good cases. A low wrong count alone does not prove a useful system.
-
-## Output and handoff
-
-| File under runs/all | Use |
-| --- | --- |
-| review.html | Offline interactive viewer using actual stress-set responses from this run |
-| summary.json, metrics.csv | Paired method comparison per dataset |
-| stress.jsonl, cord.jsonl | Raw answers, reference, decisions and reasons for each evaluated receipt |
-| per_condition.json | Results for each of the eight stress conditions |
-| cord_excluded.json | Unscorable public rows and exclusion reasons |
-| run.json | Prompt text, revisions, hardware, precision, code fingerprints and runtime versions |
-| DocShield-report.pdf | Two-page technical draft generated after a complete run |
-
-Before submitting, inspect the actual evidence. Check whether arithmetic and printed-instruction cases reached review. Manually examine a failure. If anything is wrong, document and fix it, then rerun with a fresh folder. Confirm the public repository runs from a clean environment. Publish source, README, the synthetic generator and reviewed evaluation evidence. Exclude secrets, gated model files, inference caches and unreviewed raw outputs. Record a demo of up to three minutes using the real review.html. Submit through [HackerEarth](https://www.hackerearth.com/community/challenges/hackathon/bharatgen-hackathon-2026/). No registration, publication or submission happens from this code.
-
-## Attribution
-
-- [BharatGen, Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B), Apache 2.0. Patram alone performs document reading.
-- [Park et al., CORD](https://github.com/clovaai/cord), Document Intelligence Workshop at NeurIPS 2019. Dataset by NAVER CLOVA under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes in this evaluation are field selection and numeric normalization.
-- [Track details and judging guidance](https://bharatgen.hackerearth.com/).
-
-## Team — Neural Nomads
-
-- Sabarish R
-- Sanjai R
-- Sengan S
-- Shafeeq S
-
-## Evaluation Status
-
-This repository includes the patched structured-retry revision (`evaluate.py`, `report.py`, `README.md`). Final GPU evaluation results on the 64 synthetic stress receipts and CORD v2 test split are **pending** until the running Colab session completes and `DocShield-results.zip` is reviewed. No measured benchmark scores are claimed here.
+Model from [BharatGen](https://huggingface.co/bharatgenai/Patram1.5-7B). [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) by NAVER CLOVA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected and normalized annotated totals for scoring. The published replay omits CORD images and raw model responses.

@@ -1,15 +1,11 @@
-# Recording guide · aim for 2 minutes 35 seconds
+# Try DocShield AI
 
-Use the completed run's review.html and metrics.csv. Replace every general claim below with what the run actually shows. Omit the simulated viewer from the submission recording. Keep credentials and private accounts out of view.
+[Open the interactive demo](https://sabarishr08.github.io/DocShield-AI/) · [Watch the walkthrough](https://sabarishr08.github.io/DocShield-AI/watch.html) · [Read the narration script](DEMO_SCRIPT.md)
 
-| Time | What to show | What to explain |
-| --- | --- | --- |
-| 0–15 s | Printed receipt and the clerk's question | A wrong total can look perfectly plausible. How many can we safely copy automatically? |
-| 15–40 s | Clean example, raw first read and structured read | Patram alone reads the pixels. The verifier can only use the two responses. |
-| 40–75 s | Same document under all three policies | Show whether two matching readings also agree with the printed subtotal and charges. Explain an actual review or error. |
-| 75–95 s | Missing or conflicting totals | Explain why a missing number should be withheld. Show the actual outcome, even if the model guessed. |
-| 95–125 s | Results for both sets | State correct accepts, wrong accepts, total accepted, human reviews and abstentions with denominators. Compare coverage against the baseline. |
-| 125–145 s | One genuine weakness | Show a wrong release, an unnecessary review or a missed warning. Explain the next test you would run. |
-| 145–155 s | Repository README and command | Point to the pinned run settings, evaluation command and per-condition results. |
+1. Open [two conflicting totals](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-conflict&policy=agreement). Both readings return ₹807.30. Switch to **Full checks** to see the warning block the release.
+2. Compare the [clean receipt](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-clean) with the [tilted scan](https://sabarishr08.github.io/DocShield-AI/#case=IN-01-skewed). Both reads of the tilted image match the printed **₹667.30**, yet DocShield requests review.
+3. Filter for prevented errors or correct totals held back. In [CORD-071](https://sabarishr08.github.io/DocShield-AI/#case=CORD-071) the model returned Rp 22,000 twice. The label *Kembali* refers to change. The reference total was Rp 198,000.
 
-If no wrong amount was accepted, give the denominator and coverage. Avoid claiming the system guarantees zero errors.
+The explorer replays saved readings. It requires no account, API key or GPU. Download [index.html](docs/index.html) and open it locally to use the charts and receipt explorer offline. CORD examples show parsed fields. Only synthetic receipt images are embedded.
+
+The benchmark tab compares accepted accuracy with coverage. Use the dataset switch to see the 64 stress receipts and 95 CORD receipts separately. The original eight-case simulator in DocShield.html is independent of this measured replay.

@@ -1,0 +1,6 @@
+*.pdf binary
+*.pptx binary
+*.png binary
+*.mp4 binary
+*.csv -text
+*.py text eol=lf

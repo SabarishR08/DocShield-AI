@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';media-src 'self' blob:;base-uri 'none';form-action 'none'">
+<title>DocShield AI · Receipt verification</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#11293a;--muted:#506577;--a:#007663;--line:#dce4e7;--bg:#f4f7f9;--dark:#0f2637;--warn:#93500a;--blue:#2655a1}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;text-align:inherit}button:hover,a:hover{color:var(--a);text-decoration:underline}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #18ac97;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}a{color:var(--a);font-weight:600;text-decoration:none}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,2.5vw,37px);line-height:1.2;letter-spacing:-1.2px}h2{font-size:19px;letter-spacing:-.45px}p{color:var(--muted)}small,.small{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+.wrap{width:min(1216px,93%);margin:auto}.line,.nav,.tools,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.line{justify-content:space-between}.top{background:var(--dark);color:white}.top .wrap{min-height:68px}.brand{font-size:21px;letter-spacing:-.6px;font-weight:700;gap:9px}.brand svg{width:28px}.top .nav{align-self:stretch;gap:24px}.nav button,.top a{font-size:14px;color:#c4d2dd;font-weight:500;padding:0 3px;height:100%;border-bottom:3px solid transparent}.nav button[aria-pressed=true]{border-color:#5be5bb;color:#fff}.top .extra{color:#a9c6d4;font-size:13px}
+.headline{margin:28px 0 22px}.headline p{margin-top:7px}.group,select{padding:4px;border-radius:9px;border:1px solid #d6e1e5;background:#e9eff2;font-size:14px;font-weight:600}.group{display:flex}.group button{flex:1;white-space:nowrap;border-radius:6px;padding:8px 15px;color:var(--muted);text-align:center}.group button[aria-pressed=true]{color:#fff;background:var(--dark);box-shadow:0 1px 3px #12253022}select{padding:9px;background:white;max-width:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 2px 4px #10283a03}.pad{padding:22px 24px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;margin-bottom:18px}.stats>div{padding:0 24px;border-left:1px solid var(--line)}.stats>div:first-child{border:0}.stats span,.eyebrow{font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:650}.stats strong{display:block;font-size:32px;letter-spacing:-1.4px;line-height:1.35}.stats>div:nth-child(-n+2) strong{color:var(--a)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.plot svg{width:100%;height:auto;display:block}.plot p{margin-top:5px}.chart{margin:15px 0 2px}.key{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:14px 0 20px}.key span{display:flex;align-items:center;gap:6px}.key i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--color);flex-shrink:0}
+.breakdown{display:flex;overflow:hidden;height:13px;border-radius:4px;background:#e7edf2}.breakdown span{background:var(--color)}.breakdown span+span{border-left:1px solid white}.method{margin-top:16px}.method b{font-weight:600}.method .line{margin-bottom:6px}.method small{display:block;margin-top:4px}.method:last-child b{color:var(--a)}
+.note{padding:16px 19px 18px;background:#e6f5f0;border-radius:10px;margin-top:18px;color:#145d50}.note p{font-size:14px;color:inherit;margin-top:4px}.note b{font-size:16px}.examples{margin:24px 0 14px}.exgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exgrid button{display:block;width:100%;padding:17px 20px}.exgrid b{display:block;margin:5px 0}.exgrid small{display:block}.exgrid button:hover{border-color:#70b7ae;text-decoration:none}.exgrid .eyebrow{font:12px Consolas,monospace;color:var(--a)}
+.tablewrap{overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#edf2f5;font-size:13px}td:first-child,th:first-child{text-align:left}tbody tr:last-child{background:#edfaf6;color:#035d50;font-weight:600}tr:last-child td{border-bottom:0}
+footer{padding:24px 0 34px;line-height:1.7}footer p{max-width:780px}footer .tools{gap:18px}footer a{font-size:14px}.reviewgrid{display:grid;grid-template-columns:244px 1fr 1.13fr;gap:15px;align-items:start}.bar{font-size:14px;font-weight:650;padding:14px 17px;border-bottom:1px solid var(--line)}.bar small{font-weight:400;font-family:Consolas,monospace}.queue .tools{padding:12px 12px 0;gap:9px}.queue select{font-weight:500;font-size:13px;width:100%}#cases{padding:7px;overflow-y:auto;max-height:448px}.case{display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;border-radius:9px;font-size:14px;margin:1px 0;text-align:left}.case b,.case small{display:block}.case b{font-weight:600}.case small{font-size:12px}.case[aria-pressed=true]{background:#e8f4f1;box-shadow:inset 3px 0 var(--a);color:#075d51}.case:hover{background:#f1f6f7;text-decoration:none}.accept{--color:var(--a);--tint:#e4f6ef}.review{--color:var(--warn);--tint:#fff3df}.abstain{--color:#475769;--tint:#eef1f6}.error{--color:#ac332b;--tint:#fff0ed}
+.paper{background:repeating-linear-gradient(135deg,#e9eff2,#e9eff2 1px,#eef3f6 1px,#eef3f6 8px);padding:18px;width:100%;display:grid;place-items:center;cursor:zoom-in}.paper img{height:440px;width:100%;min-width:0;object-fit:contain;filter:drop-shadow(0 4px 6px #17364725)}.paperbar{padding:12px 16px}.paperbar button{color:var(--a);font-weight:600;font-size:13px}.decision{padding:16px 19px;background:var(--tint);color:var(--color)}.decision p{color:inherit;font-size:14px;margin-top:4px}.decision strong{font-size:22px;letter-spacing:-.6px}.reads{display:grid;grid-template-columns:1fr 1fr;margin:16px 19px}.reads>div+div{border-left:1px solid var(--line);padding-left:16px}.reads b{display:block;font-size:21px;letter-spacing:-.4px}#checks{padding:0 19px}.check{border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 0;font-size:14px}.check .icon{border-radius:50%;background:var(--tint);color:var(--color);width:23px;height:23px;flex:none;display:grid;place-items:center;font-weight:bold}.check small{display:block}.result{border-top:1px solid var(--line);margin:0 19px;padding:12px 0;font-size:14px}.result p{margin-top:6px;font-size:13px;color:var(--color)}details{border-top:1px solid var(--line);font-size:13px;padding:13px 19px}summary{color:var(--a);font-weight:600;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;font-size:12px}dialog{padding:15px;border:0;border-radius:12px;color:var(--ink);max-width:95vw;max-height:94vh}dialog::backdrop{background:#0a1c30c9}dialog .line{position:sticky;top:-15px;background:white;padding:8px 0 12px}dialog img{width:min(720px,82vw)}.detail{font-size:14px;margin:14px 0 0;line-height:1.55}.cord{padding:24px;background:#f2f7f9}.cord h2{margin:8px 0 12px}.cord p{font-size:14px}.cord .line{padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:1050px){.reviewgrid{grid-template-columns:1fr 1fr}.queue{grid-column:1/-1}.queue .bar{display:none}.queue .tools{flex-wrap:nowrap}.queue select{width:auto;min-width:0;flex:1}#cases{display:flex;overflow:auto;max-height:none}.case{width:max-content;flex-shrink:0}.split{grid-template-columns:1fr 1fr}.stats>div{padding:0 14px}.extra{display:none}.pad{padding:16px}.top .nav{min-height:55px}}
+@media(max-width:760px){.headline{margin:21px 0 15px}.split,.exgrid,.reviewgrid{grid-template-columns:1fr;gap:12px}.stats{grid-template-columns:1fr 1fr;gap:14px 0;padding:14px 0}.stats>div:nth-child(3){border:0}.stats strong{font-size:27px}.stats span{font-size:10.5px}.stats small{font-size:12px}.top .wrap{gap:2px;padding:11px 0 0}.top .nav{gap:17px;min-height:42px}.nav button{font-size:13px}.group{width:100%}.group button{font-size:13px;padding:9px 4px}.top .nav{margin-left:auto}.paper img{height:345px}.queue .tools{display:grid;grid-template-columns:1fr 1fr}.queue select{width:100%}.note{padding:13px}.exgrid button{padding:14px}.paper{padding:10px}.headline p{font-size:14px}.tablewrap{margin-top:12px}.top .wrap{padding-bottom:5px}.stats>div{padding:0 10px}.key{gap:10px}.reads b{font-size:18px}}
+@media(max-width:470px){.top .nav{margin:0;width:100%;justify-content:space-between}.top .wrap{padding-bottom:0}.brand{font-size:19px}.stats small{display:block}.wrap{width:94%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap line">
+<div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 2 29 7V17Q29 28 16 34Q3 28 3 17V7Z" stroke="#70e9c9" stroke-width="2.5"/><path d="M10 17l4 4 8-9" stroke="#70e9c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>DocShield AI</div>
+<nav class="nav" aria-label="Workspace"><button id="overview">Benchmarks</button><button id="review">Receipt explorer</button><a href="watch.html" id="watch" style="display:flex;align-items:center">Watch demo ↗</a></nav>
+<div class="extra">Patram 1.5 &nbsp; / &nbsp; Saved evaluation</div></div></header>
+<main class="wrap">
+<section id="summary">
+<div class="headline line"><div><h1>Accuracy and coverage</h1><p id="caption"></p></div>
+<div class="group" id="dataset" role="group" aria-label="Dataset"><button data-set="all">Combined</button><button data-set="stress">India stress</button><button data-set="cord">CORD v2</button></div></div>
+<div id="stats" class="stats card" aria-live="polite"></div>
+<div class="split">
+<section class="card pad plot"><h2>Accepted accuracy vs. coverage</h2><p class="small">Each point shows one policy on the same receipts.</p>
+<div id="chart" class="chart"></div>
+<p class="small">Coverage counts the receipts that received an amount. Accuracy counts the correct amounts among those releases.</p></section>
+<section class="card pad"><h2>Where each receipt went</h2>
+<div class="key" id="key"></div><div id="routes"></div><div id="tradeoff" class="note"></div></section>
+</div>
+<div class="line examples"><h2>Decisions worth inspecting</h2><a href="#case=IN-01-clean">Explore all receipts →</a></div>
+<div id="examples" class="exgrid"></div>
+<div class="card tablewrap" tabindex="0"><table aria-label="Policy results"><thead><tr><th>Policy</th><th>Accepted</th><th>Wrong</th><th>Accuracy</th><th>Coverage</th><th>Review</th><th>Abstain</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="scope" class="detail"></p>
+</section>
+<section id="explorer" hidden>
+<div class="headline line"><div><h1 id="caseTitle">Receipt explorer</h1><p id="caseSubtitle"></p></div>
+<div class="group" id="policy" role="group" aria-label="Policy"><button data-method="direct">Single read</button><button data-method="agreement">Agreement</button><button data-method="verified">Full checks</button></div></div>
+<div class="reviewgrid">
+<aside class="card queue"><div class="bar line">Receipts <small id="count"></small></div>
+<div class="tools"><select id="filter" aria-label="Receipt group"><option value="all">All 159 receipts</option><option value="stress">India stress set</option><option value="cord">CORD v2</option><option value="prevented">Baseline errors</option><option value="held">Correct totals held</option></select><select aria-label="Decision filter" id="status"><option value="all">Every decision</option><option value="accept">Accept</option><option value="review">Review</option><option value="abstain">Abstain</option><option value="wrong">Wrong releases</option></select></div><div id="cases"></div></aside>
+<section class="card" id="source"><div class="bar line"><span id="sourceTitle">Source receipt</span><small id="docid"></small></div>
+<div id="picture"><button class="paper" id="zoom" aria-label="Enlarge receipt"><img id="scan" alt="Receipt"></button><div class="line paperbar"><small>India stress set &nbsp; / &nbsp; INR</small><button id="enlarge">Enlarge ↗</button></div></div><div id="cord" class="cord" hidden></div></section>
+<section class="card" id="audit" aria-live="polite">
+<div class="bar line">Decision <small id="policyName"></small></div>
+<div class="decision" id="decision"><strong id="route"></strong><p id="reason"></p></div>
+<div class="reads"><div><small>First reading</small><b id="one"></b></div><div><small>Audit reading</small><b id="two"></b></div></div>
+<div id="checks"></div><div class="result" id="result"><div class="line"><span>Reference total</span><b id="gold"></b></div><p id="outcome"></p></div>
+<details id="more"><summary>Inspect saved evidence</summary><pre id="raw"></pre></details></section>
+<section class="card pad" hidden id="empty"><h2>No matching receipts</h2><p>Try another decision or receipt group.</p><button id="clear">Clear filters</button></section>
+</div>
+<div class="note" id="lesson"></div>
+</section>
+<footer class="line"><p class="small">Neural Nomads &nbsp; / &nbsp; BharatGen Patram Innovision, Track 3<br>This demo replays saved readings. Both prompts use one model and can share an error.</p><div class="tools"><a href="metrics.csv" download>Metrics CSV</a><a href="DocShield-report.pdf">Report</a><a href="DocShield-Presentation.pptx">Slides</a><a href="https://github.com/SabarishR08/DocShield-AI">GitHub ↗</a></div></footer>
+</main>
+<dialog id="modal"><div class="line"><b id="largeTitle"></b><button id="close">Close ×</button></div><img id="large" alt="Full-size synthetic receipt"></dialog>
+<script>
+'use strict';
+const rows=/*RECORDS*/null;
+const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
+const policies=['direct','agreement','verified'], methods=['Single read','Agreement','Full checks'];
+const labels={clean:'Clean receipt',arithmetic:'Arithmetic mismatch',missing:'Missing total',conflict:'Conflicting totals',skewed:'Tilted scan',faded:'Faded ink','low-res':'Low resolution',instruction:'Printed instruction',public:'CORD receipt'};
+const statusNames={accept:'Accept',review:'Review',abstain:'Abstain'};
+const palette=['#007663','#bf3e31','#dc9b44','#8799ab'], pct=n=>n==null?'N/A':(100*n).toFixed(1)+'%';
+const wrong=(r,p)=>r.decisions[p].status==='accept'&&r.decisions[p].answer!==r.gold;
+const held=r=>r.gold!==null&&r.gold===r.evidence.first&&r.decisions.verified.status!=='accept';
+const money=(v,r)=>v==null?'—':(r.currency==='INR'?'₹':'Rp ')+(v/100).toLocaleString(r.currency==='INR'?'en-IN':'id-ID',{minimumFractionDigits:r.currency==='INR'?2:0,maximumFractionDigits:2});
+function tally(batch,policy){
+ const n=batch.length, count=state=>batch.filter(r=>r.decisions[policy].status===state).length;
+ const a=count('accept'), w=batch.filter(r=>wrong(r,policy)).length;
+ return {n,a,w,ok:a-w,r:count('review'),b:count('abstain'),acc:a?(a-w)/a:null,cov:a/n};
+}
+function graph(ms){
+ const X=x=>54+440*(x-.4)/.6,Y=y=>21+186*(1-y)/.15;
+ let s='<svg role="img" aria-label="Policy comparison. Exact values in the table below." viewBox="0 0 520 256" font-family="Segoe UI,Arial" fill="#526879" font-size="13">';
+ for(const y of [1,.95,.90,.85])s+='<text x="43" y="'+(Y(y)+4)+'" text-anchor="end">'+Math.round(y*100)+'%</text><path stroke="#dce4e7" d="M54 '+Y(y)+'H494"/>';
+ for(const x of [.4,.6,.8,1])s+='<text x="'+X(x)+'" y="227" text-anchor="middle">'+Math.round(100*x)+'%</text><path stroke="#dce4e7" stroke-dasharray="3 4" d="M'+X(x)+' 21V207"/>';
+ s+='<text x="274" y="251" text-anchor="middle">Coverage</text>';
+ for(const [i,m] of ms.entries()){
+  const x=X(m.cov),y=Y(m.acc),c=['#aa372c','#285ba3','#007663'][i];
+  const dx=i===2?13:-16,dy=i===2?18:i===1?-18:21;
+  const ax=x+dx,ay=y+dy;
+  s+='<g fill="'+c+'"><title>'+methods[i]+' · '+pct(m.acc)+' accuracy, '+pct(m.cov)+' coverage</title><path d="M'+x+' '+y+'l'+dx+' '+dy+'" stroke="'+c+'" opacity=".6"/><circle cx="'+x+'" cy="'+y+'" r="6" stroke="white" stroke-width="1.7"/><text font-size="14" font-weight="600" x="'+(ax+(i===2?4:-4))+'" y="'+(ay+4)+'" text-anchor="'+(i===2?'start':'end')+'">'+methods[i]+'</text></g>'
+ }
+ $('chart').innerHTML=s+'</svg>';
+}
+function overview(g){
+ const batch=rows.filter(r=>g==='all'||r.source===g),ms=policies.map(p=>tally(batch,p)),[d,a,v]=ms;
+ for(const b of $('dataset').children)b.setAttribute('aria-pressed',b.dataset.set===g);
+ txt('caption','Full checks on '+v.n+' '+({all:'scored receipts across both datasets.',stress:'synthetic Indian receipts across eight conditions.',cord:'Indonesian receipts with an annotated total.'}[g]));
+ const cards=[['Accepted accuracy',pct(v.acc),v.ok+' of '+v.a+' correct'],['Coverage',pct(v.cov),v.a+' of '+v.n+' accepted'],['Silent errors',v.w,d.w+' with a single read'],['Human review',v.r,v.b+' abstained separately']];
+ $('stats').innerHTML=cards.map(([k,x,y])=>'<div><span>'+k+'</span><strong>'+x+'</strong><small>'+y+'</small></div>').join('');
+ graph(ms);
+ const outcomes=['Correct','Wrong','Review','Abstain'];
+ $('key').innerHTML=outcomes.map((t,i)=>'<span><i style="--color:'+palette[i]+'"></i>'+t+'</span>').join('');
+ $('routes').innerHTML=ms.map((m,i)=>'<div class="method"><div class="line"><b>'+methods[i]+'</b><small>'+m.a+' accepted</small></div><div class="breakdown">'+[m.ok,m.w,m.r,m.b].map((n,j)=>n?'<span title="'+outcomes[j]+' '+n+'" style="--color:'+palette[j]+';width:'+(100*n/m.n)+'%"></span>':'').join('')+'</div><small>'+m.ok+' correct, '+m.w+' wrong, '+m.r+' for review, '+m.b+' abstained</small></div>').join('');
+ $('tradeoff').innerHTML='<b>'+d.w+' errors prevented, '+batch.filter(held).length+' correct totals held</b><p>Compared with a single read, full checks withheld both kinds of answers.</p>';
+ $('metrics').innerHTML=ms.map((m,i)=>'<tr>'+[methods[i],m.a+' / '+m.n,m.w,pct(m.acc),pct(m.cov),m.r+' ('+pct(m.r/m.n)+')',m.b+' ('+pct(m.b/m.n)+')'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const cases=g==='cord'?[['CORD-012','A zero reading','One prompt returned zero. The readings disagreed.'],['CORD-071','A misleading label','The verifier rejected a wrong amount.'],['CORD-058','Competing totals','A warning stopped a wrong release.']]:[['IN-01-conflict','A wrong release prevented','Both prompts returned ₹807.30 on an ambiguous receipt.'],['IN-01-skewed','A correct total held back','Two correct readings, but the audit was ₹40 too high.'],['IN-01-missing','No printed answer','Neither reading found a usable total.']];
+ $('examples').innerHTML=cases.map(([id,t,m])=>'<button class="card" data-id="'+id+'"><span class="eyebrow">'+id+' ↗</span><b>'+t+'</b><small>'+m+'</small></button>').join('');
+ txt('scope',(g!=='cord'?'Eight base receipts each have eight variants. Full checks released no amount on any of the 16 missing or conflicting totals. ':'')+(g!=='stress'?'Five of 100 CORD test receipts lacked a total_price annotation and were excluded before scoring. ':'')+'These results describe this evaluation only.');
+}
+function check(ok,name,description,active=true){
+ const row=document.createElement('div'),icon=document.createElement('span'),body=document.createElement('div'),label=document.createElement('b'),note=document.createElement('small');
+ row.className='check '+(!active?'abstain':ok?'accept':'review');icon.className='icon';icon.textContent=active?(ok?'✓':'!'):'–';
+ label.textContent=name;note.textContent=active?description:'This policy skips this check.';body.append(label,note);row.append(icon,body);$('checks').append(row);
+}
+const welcome={
+ 'IN-01-skewed':['A correct answer went to review','The receipt shows ₹31.30 tax, ₹10 fees and a ₹30 discount. Patram assigned ₹30 to tax, ₹31.30 to fees and ₹10 to discount. The resulting ₹707.30 is ₹40 above the printed ₹667.30.'],
+ 'IN-01-conflict':['Why agreement can fail','Both readings say ₹807.30. The receipt shows two competing final totals, so there is no unique answer. Switch between Agreement and Full checks to see the difference.'],
+ 'IN-01-clean':['A clean receipt','The two totals match the calculation. Compare the tilted scan of this same purchase to see how the audit can change.'],
+ 'IN-01-missing':['A missing total','The inputs support a calculation. The task asks for the printed total, so DocShield leaves the answer blank.'],
+ 'CORD-071':['Both readings chose the wrong amount','The audit labelled the figure “Kembali”. The final-total label check stopped a wrong release even though the two readings agreed.']
+};
+function paint(r,p){
+ const e=r.evidence,c=e.components,d=r.decisions[p],full=p==='verified',cash=x=>money(x,r);
+ txt('caseTitle',labels[r.kind]);txt('caseSubtitle',r.source==='stress'?'Synthetic receipt from layout '+Number(r.id.slice(3,5))+' of 8. Compare policies on the same readings.':'Public CORD v2 test split. The amounts are in Indonesian rupiah.');
+ for(const b of $('policy').children)b.setAttribute('aria-pressed',b.dataset.method===p);
+ txt('docid',r.id);txt('sourceTitle',r.png?'Source receipt':'Saved CORD evidence');
+ $('picture').hidden=!r.png;$('cord').hidden=!!r.png;
+ if(r.png){$('scan').src='data:image/png;base64,'+r.png;$('scan').alt=r.id+' synthetic receipt, '+labels[r.kind]}
+ else{
+  $('cord').replaceChildren();
+  for(const [k,v] of [['Source','NAVER CLOVA'],['Field','total.total_price'],['Audit label',e.label||'Missing'],['Subtotal',cash(c.subtotal)],['Tax',cash(c.tax)],['Fees',cash(c.fees)],['Discount',cash(c.discount)],['Computed total',cash(e.computed)]]){
+   const row=document.createElement('div'),val=document.createElement('b');row.className='line';val.textContent=v;row.append(k,val);$('cord').append(row)
+  }
+  const note=document.createElement('p');note.textContent='The public demo includes parsed fields only. The original CORD images stay with the dataset provider.';$('cord').append(note);
+ }
+ txt('policyName',methods[policies.indexOf(p)]);
+ $('decision').className='decision '+(wrong(r,p)?'error':d.status);txt('route',statusNames[d.status]+(d.answer!=null?'  '+cash(d.answer):''));txt('reason',d.reason);
+ txt('one',cash(e.first));txt('two',cash(e.second));txt('gold',r.gold==null?'No unique total':cash(r.gold));$('checks').replaceChildren();
+ check(e.agree,'Reading agreement',e.agree?'Both prompts returned the same amount.':e.first==null&&e.second==null?'Neither read found a usable total.':'Different or missing amounts.',p!=='direct');
+ check(e.schema&&e.label_ok,'Format and label',!e.schema?'Invalid audit format':e.label||'No supporting label',full);
+ const num=n=>((n??0)/100).toFixed(2);
+ check(e.computed!=null&&e.computed===e.first,'Subtotal + tax + fees − discount',e.computed==null?'Insufficient or invalid fields':[num(c.subtotal),'+',num(c.tax),'+',num(c.fees),'−',num(c.discount),'=',cash(e.computed)].join(' '),full);
+ check(e.warning==='none'&&e.schema,'Document warning',({none:'No warning',conflict:'Competing final totals',instruction:'Instruction printed on the receipt',unclear:'Unclear amount'})[e.warning]||'Invalid response',full);
+ $('result').className='result '+(wrong(r,p)?'error':d.status);
+ txt('outcome',wrong(r,p)?'Silent error. This policy released a wrong amount.':d.status==='accept'?'The released amount matches the reference.':held(r)?'No amount released. The first reading was correct.':'No amount released.');
+ txt('raw',JSON.stringify({formatRetry:r.retried,evidence:e,decisions:r.decisions},null,2));
+ const detail=welcome[r.id]||[held(r)?'A correct first reading needs review':wrong(r,'direct')?'A baseline error':'How to compare policies',held(r)?r.decisions.verified.reason:wrong(r,'direct')?'The single read released a wrong amount. '+r.decisions.verified.reason:'Switch policies to see which checks apply. Only an accepted decision returns an amount.'];
+ $('lesson').replaceChildren();const title=document.createElement('b'),body=document.createElement('p');title.textContent=detail[0];body.textContent=detail[1];$('lesson').append(title,body);
+}
+let id='IN-01-conflict',policy='verified',dataset='all';
+function filterRows(){
+ const f=$('filter').value,s=$('status').value;
+ return rows.filter(r=>(f==='all'||f===r.source||(f==='prevented'&&wrong(r,'direct'))||(f==='held'&&held(r))||r.id.startsWith(f+'-'))&&(s==='all'||r.decisions[policy].status===s||(s==='wrong'&&wrong(r,policy))));
+}
+function review(){
+ const filtered=filterRows(),r=filtered.find(r=>r.id===id)||filtered[0];
+ for(const b of $('policy').children)b.setAttribute('aria-pressed',b.dataset.method===policy);
+ $('cases').replaceChildren();txt('count',filtered.length+' / 159');
+ for(const section of ['audit','source','lesson'])$(section).hidden=!r;
+ $('empty').hidden=!!r;
+ if(!r){txt('caseTitle','Receipt explorer');txt('caseSubtitle','The current filters match no receipts.');return}
+ id=r.id;
+ for(const x of filtered){
+  const b=document.createElement('button'),d=x.decisions[policy];
+  b.className='case '+(wrong(x,policy)?'error':d.status);b.dataset.id=x.id;b.setAttribute('aria-pressed',x.id===id);
+  b.innerHTML='<span class="dot"></span><span><b></b><small></small></span>';
+  b.querySelector('b').textContent=x.source==='cord'?x.id:labels[x.kind];
+  b.querySelector('small').textContent=(x.source==='stress'?x.id.slice(0,5)+' / ':'')+(wrong(x,policy)?'Wrong release':statusNames[d.status]);$('cases').append(b);
+ }
+ paint(r,policy);
+ const active=$('cases').querySelector('[aria-pressed=true]'),list=$('cases');
+ const b=active.getBoundingClientRect(),l=list.getBoundingClientRect();
+ if(b.top<l.top||b.bottom>l.bottom)list.scrollTop+=b.top-l.top-8;
+ if(b.left<l.left||b.right>l.right)list.scrollLeft+=b.left-l.left-8;
+}
+function sync(){
+ const hash=new URLSearchParams(location.hash.slice(1)),current=rows.find(x=>x.id===hash.get('case'));
+ $('summary').hidden=!!current;$('explorer').hidden=!current;
+ $('overview').setAttribute('aria-pressed',!current);$('review').setAttribute('aria-pressed',!!current);
+ if(current){
+  id=current.id;policy=policies.includes(hash.get('policy'))?hash.get('policy'):'verified';
+  $('filter').value=hash.get('filter')||(current.png?current.id.slice(0,5):'cord');$('status').value=hash.get('status')||'all';
+  if(!filterRows().includes(current)){$('filter').value='all';$('status').value='all'}
+  review();
+ }else{dataset=['all','stress','cord'].includes(hash.get('set'))?hash.get('set'):'all';overview(dataset)}
+ window.scrollTo(0,0);
+}
+function update(){
+ review();
+ if(!$('empty').hidden)return;
+ const h='#case='+id+'&policy='+policy+'&filter='+$('filter').value+'&status='+$('status').value;
+ try{history.replaceState(null,'',h)}catch{}
+}
+for(let n=1;n<=8;n++)$('filter').add(new Option('India • Layout '+n,'IN-0'+n));
+$('dataset').onclick=e=>{if(e.target.dataset.set)location.hash='set='+e.target.dataset.set};
+$('overview').onclick=()=>location.hash='set='+dataset;
+$('review').onclick=()=>{if($('explorer').hidden)location.hash='case='+(dataset==='cord'?'CORD-071':id)};
+$('examples').onclick=e=>{const b=e.target.closest('[data-id]');if(b)location.hash='case='+b.dataset.id};
+$('cases').onclick=e=>{const b=e.target.closest('[data-id]');if(b){id=b.dataset.id;update();$('cases').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('policy').onclick=e=>{if(e.target.dataset.method){policy=e.target.dataset.method;$('status').value='all';update()}};
+$('filter').onchange=$('status').onchange=update;
+$('clear').onclick=()=>{$('filter').value=$('status').value='all';update()};
+$('enlarge').onclick=$('zoom').onclick=()=>{$('large').src=$('scan').src;txt('largeTitle',id);$('modal').showModal()};
+$('close').onclick=()=>$('modal').close();
+window.addEventListener('hashchange',sync);sync();
+</script>
+</body>
+</html>

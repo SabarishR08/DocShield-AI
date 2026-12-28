@@ -102,7 +102,7 @@ def check_development(rows):
         raise RuntimeError('No clean development response was found.')
     row = rows[0]
     ev = row['evidence']
-    print('Clean receipt - Direct read', repr(row['first_raw']))
+    print('Clean receipt • Direct read', repr(row['first_raw']))
     if row.get('audit_retry'):
         print('Original summary', repr(row['audit_retry']['original']))
     print('Summary used', repr(row['second_raw']))
